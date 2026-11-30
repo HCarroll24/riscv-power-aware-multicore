@@ -2,10 +2,12 @@
  * File:			multicorecpu.vhd
  * Project:		RISC-V Power Aware
  * Author:		carrollh@msoe.edu <Hunter C>
- * Date:			20 October 2026
+ * Date:			30 November 2026
  * Provides:
  *		Top level for the Terasic DE23-Lite (Agilex 3 A3CZ135BB18AE7S).
  *		Replaces multicorecpu.bdf. Full memory-mapped I/O
+ *		Dual-core implementation with index 0 to index 1
+ *		Independent memories and ROMS to have separate working cores
 *************************************************************************/
 library ieee;
 use ieee.std_logic_1164.all;
@@ -47,18 +49,18 @@ architecture STRUCTURAL of MULTICORECPU is
 	-- IROM for Core 0, Runs count on seven segment displays
 	component irom_core0 is
 	port(
-		address	:	in		std_logic_vector(31 downto 0);
-		clock		:	in		std_logic = '1';
-		rden		:	in		std_logic = '1';
+		address	:	in		std_logic_vector(11 downto 0);
+		clock		:	in		std_logic := '1';
+		rden		:	in		std_logic := '1';
 		q			:	out	std_logic_vector(31 downto 0));
 	end component;
 	
 	-- IROM for Core 1. Runs fibonacci sequence
 	component irom_core1 is
 	port(
-		address	:	in		std_logic_vector(31 downto 0);
-		clock		:	in		std_logic = '1';
-		rden		:	in		std_logic = '1';
+		address	:	in		std_logic_vector(11 downto 0);
+		clock		:	in		std_logic := '1';
+		rden		:	in		std_logic := '1';
 		q			:	out	std_logic_vector(31 downto 0));
 	end component;
 	
@@ -68,27 +70,46 @@ architecture STRUCTURAL of MULTICORECPU is
 	signal RST			:	std_logic;
 	signal CORE_EN		:	std_logic;
 	
-	-- core data bus (master side)
-	signal DBUS_ADDR	:	std_logic_vector(31 downto 0);	--	address
-	signal DBUS_BE		:	std_logic_vector(3 downto 0);		--	byte enable
-	signal DBUS_WDATA	:	std_logic_vector(31 downto 0);	--	wb data
-	signal DBUS_WE		:	std_logic;	--	write enable
-	signal DBUS_RE		:	std_logic;	--	read enable
-	signal DBUS_RDATA	:	std_logic_vector(31 downto 0);	-- read data
+	-- core 0 data bus (master side)
+	signal C0_DBUS_ADDR	:	std_logic_vector(31 downto 0);	--	address
+	signal C0_DBUS_BE		:	std_logic_vector(3 downto 0);		--	byte enable
+	signal C0_DBUS_WDATA	:	std_logic_vector(31 downto 0);	--	wb data
+	signal C0_DBUS_WE		:	std_logic;	--	write enable
+	signal C0_DBUS_RE		:	std_logic;	--	read enable
+	signal C0_DBUS_RDATA	:	std_logic_vector(31 downto 0);	-- read data
+	
+	-- CORE 1 DATA BUS (MASTER SIDE)
+	signal C1_DBUS_ADDR	:	std_logic_vector(31 downto 0);	--	address
+	signal C1_DBUS_BE		:	std_logic_vector(3 downto 0);		--	byte enable
+	signal C1_DBUS_WDATA	:	std_logic_vector(31 downto 0);	--	wb data
+	signal C1_DBUS_WE		:	std_logic;	--	write enable
+	signal C1_DBUS_RE		:	std_logic;	--	read enable
+	signal C1_DBUS_RDATA	:	std_logic_vector(31 downto 0);	-- read data
 	
 	-- slave enables and read data
-	signal DMEM_WE		:	std_logic;
-	signal DMEM_RE		:	std_logic;
-	signal DMEM_Q		:	std_logic_vector(31 downto 0);
-	signal IO_WE		:	std_logic;
-	signal IO_RE		:	std_logic;
-	signal IO_Q			:	std_logic_vector(31 downto 0);
+	-- INDIVIDUAL per core
+	-- core zero
+	signal C0_DMEM_WE		:	std_logic;
+	signal C0_DMEM_RE		:	std_logic;
+	signal C0_DMEM_Q		:	std_logic_vector(31 downto 0);
+	signal C0_IO_WE		:	std_logic;
+	signal C0_IO_RE		:	std_logic;
+	signal C0_IO_Q			:	std_logic_vector(31 downto 0);
+	
+	-- CORE ONE SLAVE ENABLES AND READ DATA
+	signal C1_DMEM_WE		:	std_logic;
+	signal C1_DMEM_RE		:	std_logic;
+	signal C1_DMEM_Q		:	std_logic_vector(31 downto 0);
+	signal C1_IO_WE		:	std_logic;
+	signal C1_IO_RE		:	std_logic;
+	signal C1_IO_Q			:	std_logic_vector(31 downto 0);
 	
 	-- signals for separate iroms into top level
 	-- irom0
 	signal IROM0_ADDR	:	std_logic_vector(31 downto 0);
 	signal IROM0_RE	:	std_logic;
 	signal IROM0_RDATA:	std_logic_vector(31 downto 0);
+	
 	--irom1
 	signal IROM1_ADDR	:	std_logic_vector(31 downto 0);
 	signal IROM1_RE	:	std_logic;
@@ -124,20 +145,20 @@ begin
 	-- Separate IROMS for the separate cores
 	IROM_ZERO	:	irom_core0
 		port map(
-			address	=>	IROM0_ADDR,
+			address	=>	IROM0_ADDR(13 downto 2),
 			clock		=>	CLK,
 			rden		=>	IROM0_RE,
 			q			=>	IROM0_RDATA);
 			
 	IROM_ONE	:	irom_core1
 		port map(
-			address	=>	IROM1_ADDR,
+			address	=>	IROM1_ADDR(13 downto 2),
 			clock		=>	CLK,
 			rden		=>	IROM1_RE,
 			q			=>	IROM1_RDATA);
 	
 	
-	-- single RV32I core, data bus master
+	-- dual RV32I core, data bus master
 	CORE_ZERO	:	entity work.PIPELINE
 		generic map(
 			SH_ISOLATE	=> true,
@@ -157,12 +178,12 @@ begin
 			REDIRECT_EN		=>	open,
 			PREDICT_TAKEN	=>	open,
 			MISPREDICT		=>	open,
-			DBUS_ADDR		=>	DBUS_ADDR,
-			DBUS_BE			=>	DBUS_BE,
-			DBUS_WDATA		=>	DBUS_WDATA,
-			DBUS_WE			=>	DBUS_WE,
-			DBUS_RE			=>	DBUS_RE,
-			DBUS_RDATA		=>	DBUS_RDATA,
+			DBUS_ADDR		=>	C0_DBUS_ADDR,
+			DBUS_BE			=>	C0_DBUS_BE,
+			DBUS_WDATA		=>	C0_DBUS_WDATA,
+			DBUS_WE			=>	C0_DBUS_WE,
+			DBUS_RE			=>	C0_DBUS_RE,
+			DBUS_RDATA		=>	C0_DBUS_RDATA,
 			IBUS_ADDR		=>	IROM0_ADDR,
 			IBUS_RE			=>	IROM0_RE,
 			IBUS_RDATA		=>	IROM0_RDATA);
@@ -186,71 +207,108 @@ begin
 			REDIRECT_EN		=>	open,
 			PREDICT_TAKEN	=>	open,
 			MISPREDICT		=>	open,
-			DBUS_ADDR		=>	DBUS_ADDR,
-			DBUS_BE			=>	DBUS_BE,
-			DBUS_WDATA		=>	DBUS_WDATA,
-			DBUS_WE			=>	DBUS_WE,
-			DBUS_RE			=>	DBUS_RE,
-			DBUS_RDATA		=>	DBUS_RDATA,
+			DBUS_ADDR		=>	C1_DBUS_ADDR,
+			DBUS_BE			=>	C1_DBUS_BE,
+			DBUS_WDATA		=>	C1_DBUS_WDATA,
+			DBUS_WE			=>	C1_DBUS_WE,
+			DBUS_RE			=>	C1_DBUS_RE,
+			DBUS_RDATA		=>	C1_DBUS_RDATA,
 			IBUS_ADDR		=>	IROM1_ADDR,
 			IBUS_RE			=>	IROM1_RE,
 			IBUS_RDATA		=>	IROM1_RDATA);
 			
 	-- address decode and read data mux
-	SYSTEM_BUS	:	entity work.DATA_BUS
+	DATA_BUS_ZERO	:	entity work.DATA_BUS
 		port map(
 			CLK		=>	CLK,
 			RST		=>	RST,
-			ADDR		=>	DBUS_ADDR,
-			WE			=>	DBUS_WE,
-			RE			=>	DBUS_RE,
-			DMEM_Q	=> DMEM_Q,
-			IO_Q		=>	IO_Q,
-			DMEM_WE	=>	DMEM_WE,
-			DMEM_RE	=>	DMEM_RE,
-			IO_WE		=>	IO_WE,
-			IO_RE		=>	IO_RE,
-			RDATA		=>	DBUS_RDATA);
+			ADDR		=>	C0_DBUS_ADDR,
+			WE			=>	C0_DBUS_WE,
+			RE			=>	C0_DBUS_RE,
+			DMEM_Q	=> C0_DMEM_Q,
+			IO_Q		=>	C0_IO_Q,
+			DMEM_WE	=>	C0_DMEM_WE,
+			DMEM_RE	=>	C0_DMEM_RE,
+			IO_WE		=>	C0_IO_WE,
+			IO_RE		=>	C0_IO_RE,
+			RDATA		=>	C0_DBUS_RDATA);
+			
+	DATA_BUS_ONE	:	entity work.DATA_BUS
+		port map(
+			CLK		=>	CLK,
+			RST		=>	RST,
+			ADDR		=>	C1_DBUS_ADDR,
+			WE			=>	C1_DBUS_WE,
+			RE			=>	C1_DBUS_RE,
+			DMEM_Q	=> C1_DMEM_Q,
+			IO_Q		=>	C1_IO_Q,
+			DMEM_WE	=>	C1_DMEM_WE,
+			DMEM_RE	=>	C1_DMEM_RE,
+			IO_WE		=>	C1_IO_WE,
+			IO_RE		=>	C1_IO_RE,
+			RDATA		=>	C1_DBUS_RDATA);
 			
 	-- data memory (16 KiB)
 	DMEM_ZERO	:	entity work.DMEM
 		port map(
 			CLK	=>	CLK,
-			A		=>	DBUS_ADDR,
-			BE		=>	DBUS_BE,
-			WDATA	=>	DBUS_WDATA,
-			WE		=>	DMEM_WE,
-			RE		=>	DMEM_RE,
-			Q		=>	DMEM_Q);
+			A		=>	C0_DBUS_ADDR,
+			BE		=>	C0_DBUS_BE,
+			WDATA	=>	C0_DBUS_WDATA,
+			WE		=>	C0_DMEM_WE,
+			RE		=>	C0_DMEM_RE,
+			Q		=>	C0_DMEM_Q);
 			
 	DMEM_ONE	:	entity work.DMEM
 		port map(
 			CLK	=>	CLK,
-			A		=>	DBUS_ADDR,
-			BE		=>	DBUS_BE,
-			WDATA	=>	DBUS_WDATA,
-			WE		=>	DMEM_WE,
-			RE		=>	DMEM_RE,
-			Q		=>	DMEM_Q);
+			A		=>	C1_DBUS_ADDR,
+			BE		=>	C1_DBUS_BE,
+			WDATA	=>	C1_DBUS_WDATA,
+			WE		=>	C1_DMEM_WE,
+			RE		=>	C1_DMEM_RE,
+			Q		=>	C1_DMEM_Q);
 	
 	-- memory-mapped I/O
-	BOARD_IO	:	entity work.MMIO
+	-- MMIO_ZERO (core 0): SW => SW, KEY => KEY, LEDR => open, HEX0..HEX5 => HEX0..HEX5
+	MMIO_ZERO	:	entity work.MMIO
 		port map(
 			CLK	=>	CLK,
 			RST	=>	RST,
-			A		=>	DBUS_ADDR,
-			BE		=>	DBUS_BE,
-			WDATA	=>	DBUS_WDATA,
-			WE		=>	IO_WE,
-			RE		=>	IO_RE,
-			Q		=>	IO_Q,
+			A		=>	C0_DBUS_ADDR,
+			BE		=>	C0_DBUS_BE,
+			WDATA	=>	C0_DBUS_WDATA,
+			WE		=>	C0_IO_WE,
+			RE		=>	C0_IO_RE,
+			Q		=>	C0_IO_Q,
 			SW		=>	SW,
 			KEY	=>	KEY,
-			LEDR	=>	LEDR,
+			LEDR	=>	open,
 			HEX0	=>	HEX0,
 			HEX1	=>	HEX1,
 			HEX2	=>	HEX2,
 			HEX3	=>	HEX3,
 			HEX4	=>	HEX4,
 			HEX5	=>	HEX5);
+			
+	-- MMIO_ONE (core 1): SW => (OTHERS => '0'), KEY => KEY, LEDR => LEDR, HEX0..HEX5 => open
+	MMIO_ONE	:	entity work.MMIO
+		port map(
+			CLK	=>	CLK,
+			RST	=>	RST,
+			A		=>	C1_DBUS_ADDR,
+			BE		=>	C1_DBUS_BE,
+			WDATA	=>	C1_DBUS_WDATA,
+			WE		=>	C1_IO_WE,
+			RE		=>	C1_IO_RE,
+			Q		=>	C1_IO_Q,
+			SW		=>	(others => '0'),
+			KEY	=>	KEY,
+			LEDR	=>	LEDR,
+			HEX0	=>	open,
+			HEX1	=>	open,
+			HEX2	=>	open,
+			HEX3	=>	open,
+			HEX4	=>	open,
+			HEX5	=>	open);
 end architecture STRUCTURAL;
