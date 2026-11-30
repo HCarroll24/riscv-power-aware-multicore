@@ -70,7 +70,7 @@ module  irom_core0_rom_1port_2022_x5atbiq  (
         altera_syncram_component.address_aclr_a  = "NONE",
         altera_syncram_component.clock_enable_input_a  = "BYPASS",
         altera_syncram_component.clock_enable_output_a  = "BYPASS",
-        altera_syncram_component.init_file = "C:/dev/riscv-power-aware/programs/test_prog.mif",
+        altera_syncram_component.init_file = "C:/dev/riscv-power-aware/programs/dual_core/count.mif",
         altera_syncram_component.intended_device_family  = "Agilex 3",
         altera_syncram_component.lpm_type  = "altera_syncram",
         altera_syncram_component.numwords_a  = 4096,
