@@ -7,7 +7,7 @@ Info: irom_core1: "Transforming system: irom_core1"
 Info: irom_core1: "Naming system components in system: irom_core1"
 Info: irom_core1: "Processing generation queue"
 Info: irom_core1: "Generating: irom_core1"
-Info: irom_core1: "Generating: irom_core1_rom_1port_2022_acunhdi"
+Info: irom_core1: "Generating: irom_core1_rom_1port_2022_bgcxuoq"
 Info: irom_core1: Done "irom_core1" with 2 modules, 2 files
 Warning: Skipping generation of synopsys/vcs/vcs_setup.sh since VCS 2-step flow is not supported for specified device family
 Info: Generating the following file(s) for MODELSIM simulator in C:/dev/riscv-power-aware/quartus/irom_core1/sim/ directory:
@@ -38,7 +38,7 @@ Info: irom_core1: "Transforming system: irom_core1"
 Info: irom_core1: "Naming system components in system: irom_core1"
 Info: irom_core1: "Processing generation queue"
 Info: irom_core1: "Generating: irom_core1"
-Info: irom_core1: "Generating: irom_core1_rom_1port_2022_acunhdi"
+Info: irom_core1: "Generating: irom_core1_rom_1port_2022_bgcxuoq"
 Info: irom_core1: Done "irom_core1" with 2 modules, 2 files
 Info: Finished: Create HDL design files for synthesis
 Info: Starting: Generate IP Core Documentation

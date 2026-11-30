@@ -19,7 +19,7 @@ namespace eval irom_core1 {
   
   proc get_design_files {USER_DEFINED_COMPILE_OPTIONS USER_DEFINED_VERILOG_COMPILE_OPTIONS USER_DEFINED_VHDL_COMPILE_OPTIONS QSYS_SIMDIR QUARTUS_INSTALL_DIR} {
     set design_files [list]
-    lappend design_files "vcom $USER_DEFINED_VHDL_COMPILE_OPTIONS $USER_DEFINED_COMPILE_OPTIONS  \"[normalize_path "$QSYS_SIMDIR/../rom_1port_2022/sim/irom_core1_rom_1port_2022_acunhdi.vhd"]\"  -work rom_1port_2022"
+    lappend design_files "vcom $USER_DEFINED_VHDL_COMPILE_OPTIONS $USER_DEFINED_COMPILE_OPTIONS  \"[normalize_path "$QSYS_SIMDIR/../rom_1port_2022/sim/irom_core1_rom_1port_2022_bgcxuoq.vhd"]\"  -work rom_1port_2022"
     lappend design_files "vcom $USER_DEFINED_VHDL_COMPILE_OPTIONS $USER_DEFINED_COMPILE_OPTIONS  \"[normalize_path "$QSYS_SIMDIR/irom_core1.vhd"]\"  -work irom_core1"                                                 
     return $design_files
   }

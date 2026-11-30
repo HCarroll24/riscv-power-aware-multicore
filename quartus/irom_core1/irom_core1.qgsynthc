@@ -74,7 +74,7 @@
           </parameter>
           <parameter>
             <name>GUI_MIFfilename</name>
-            <value>C:/dev/riscv-power-aware/benchmarks/irom.mif</value>
+            <value>C:/dev/riscv-power-aware/programs/dual_core/fib.mif</value>
           </parameter>
           <parameter>
             <name>GUI_MODULE_NAME</name>
@@ -133,7 +133,7 @@
         <className>rom_1port</className>
         <version>20.2.2</version>
         <name>rom_1port_0</name>
-        <uniqueName>irom_core1_rom_1port_2022_acunhdi</uniqueName>
+        <uniqueName>irom_core1_rom_1port_2022_bgcxuoq</uniqueName>
         <nonce>0</nonce>
         <incidentConnections></incidentConnections>
         <path>irom_core1.rom_1port_0</path>

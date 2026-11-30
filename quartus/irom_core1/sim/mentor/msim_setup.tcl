@@ -94,7 +94,7 @@
 # within the Quartus project, and generate a unified
 # script which supports all the Intel IP within the design.
 # ----------------------------------------
-# ACDS 25.1 129 win32 2026.11.24.04:01:29
+# ACDS 25.1 129 win32 2026.11.30.15:59:04
 
 # ----------------------------------------
 # Initialize variables

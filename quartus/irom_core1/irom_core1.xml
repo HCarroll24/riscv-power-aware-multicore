@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <deploy
- date="2026.11.24.04:01:29"
+ date="2026.11.30.15:59:04"
  outputDirectory="C:/dev/riscv-power-aware/quartus/irom_core1/">
  <perimeter>
   <parameter
@@ -111,13 +111,13 @@
   </childSourceFiles>
   <messages>
    <message level="Info" culprit="irom_core1">"Generating: irom_core1"</message>
-   <message level="Info" culprit="irom_core1">"Generating: irom_core1_rom_1port_2022_acunhdi"</message>
+   <message level="Info" culprit="irom_core1">"Generating: irom_core1_rom_1port_2022_bgcxuoq"</message>
   </messages>
  </entity>
  <entity
    kind="rom_1port"
    version="20.2.2"
-   name="irom_core1_rom_1port_2022_acunhdi">
+   name="irom_core1_rom_1port_2022_bgcxuoq">
   <parameter name="GUI_CLOCK_ENABLE_INPUT_A" value="false" />
   <parameter name="GUI_NUMWORDS_A" value="4096" />
   <parameter name="DEVICE_FAMILY" value="Agilex 3" />
@@ -135,7 +135,7 @@
   <parameter name="GUI_FORCE_TO_ZERO" value="false" />
   <parameter
      name="GUI_MIFfilename"
-     value="C:/dev/riscv-power-aware/benchmarks/irom.mif" />
+     value="C:/dev/riscv-power-aware/programs/dual_core/fib.mif" />
   <parameter name="GUI_OPTIMIZATION_OPTION" value="0" />
   <parameter name="GUI_RegAddr" value="true" />
   <parameter name="GUI_JTAG_ENABLED" value="false" />
@@ -150,12 +150,12 @@
   <parameter name="GUI_BlankMemory" value="1" />
   <generatedFiles>
    <file
-       path="C:\dev\riscv-power-aware\quartus\irom_core1\rom_1port_2022\synth\irom_core1_rom_1port_2022_acunhdi.v"
+       path="C:\dev\riscv-power-aware\quartus\irom_core1\rom_1port_2022\synth\irom_core1_rom_1port_2022_bgcxuoq.v"
        attributes="" />
   </generatedFiles>
   <childGeneratedFiles>
    <file
-       path="C:\dev\riscv-power-aware\quartus\irom_core1\rom_1port_2022\synth\irom_core1_rom_1port_2022_acunhdi.v"
+       path="C:\dev\riscv-power-aware\quartus\irom_core1\rom_1port_2022\synth\irom_core1_rom_1port_2022_bgcxuoq.v"
        attributes="" />
   </childGeneratedFiles>
   <sourceFiles>
@@ -165,7 +165,7 @@
   <childSourceFiles/>
   <instantiator instantiator="irom_core1" as="rom_1port_0" />
   <messages>
-   <message level="Info" culprit="irom_core1">"Generating: irom_core1_rom_1port_2022_acunhdi"</message>
+   <message level="Info" culprit="irom_core1">"Generating: irom_core1_rom_1port_2022_bgcxuoq"</message>
   </messages>
  </entity>
 </deploy>

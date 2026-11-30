@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <EnsembleReport name="irom_core1" kind="irom_core1" version="1.0" fabric="QSYS">
  <!-- Format version 25.1 129 (Future versions may contain additional information.) -->
- <!-- 2026.11.24.04:01:29 -->
+ <!-- 2026.11.30.15:59:04 -->
  <!-- A collection of modules and connections -->
  <parameter name="AUTO_GENERATION_ID">
   <type>java.lang.Integer</type>
@@ -108,7 +108,7 @@
    name="rom_1port_0"
    kind="rom_1port"
    version="20.2.2"
-   entity="irom_core1_rom_1port_2022_acunhdi"
+   entity="irom_core1_rom_1port_2022_bgcxuoq"
    library="rom_1port_2022"
    path="rom_1port_0"
    hpath="rom_1port_0"
@@ -310,7 +310,7 @@ the requested settings for a module instance. -->
   </parameter>
   <parameter name="GUI_MIFfilename">
    <type>java.lang.String</type>
-   <value>C:/dev/riscv-power-aware/benchmarks/irom.mif</value>
+   <value>C:/dev/riscv-power-aware/programs/dual_core/fib.mif</value>
    <derived>false</derived>
    <enabled>true</enabled>
    <visible>true</visible>

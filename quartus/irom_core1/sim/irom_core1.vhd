@@ -17,20 +17,20 @@ entity irom_core1 is
 end entity irom_core1;
 
 architecture rtl of irom_core1 is
-	component irom_core1_rom_1port_2022_acunhdi_cmp is
+	component irom_core1_rom_1port_2022_bgcxuoq_cmp is
 		port (
 			q       : out std_logic_vector(31 downto 0);                    -- dataout
 			address : in  std_logic_vector(11 downto 0) := (others => 'X'); -- address
 			clock   : in  std_logic                     := 'X';             -- clk
 			rden    : in  std_logic                     := 'X'              -- rden
 		);
-	end component irom_core1_rom_1port_2022_acunhdi_cmp;
+	end component irom_core1_rom_1port_2022_bgcxuoq_cmp;
 
-	for rom_1port_0 : irom_core1_rom_1port_2022_acunhdi_cmp
-		use entity rom_1port_2022.irom_core1_rom_1port_2022_acunhdi;
+	for rom_1port_0 : irom_core1_rom_1port_2022_bgcxuoq_cmp
+		use entity rom_1port_2022.irom_core1_rom_1port_2022_bgcxuoq;
 begin
 
-	rom_1port_0 : component irom_core1_rom_1port_2022_acunhdi_cmp
+	rom_1port_0 : component irom_core1_rom_1port_2022_bgcxuoq_cmp
 		port map (
 			q       => q,       --       q.dataout
 			address => address, -- address.address

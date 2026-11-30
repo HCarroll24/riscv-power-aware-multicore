@@ -7,25 +7,25 @@ Info: irom_core0: "Transforming system: irom_core0"
 Info: irom_core0: "Naming system components in system: irom_core0"
 Info: irom_core0: "Processing generation queue"
 Info: irom_core0: "Generating: irom_core0"
-Info: irom_core0: "Generating: irom_core0_rom_1port_2022_x5atbiq"
+Info: irom_core0: "Generating: irom_core0_rom_1port_2022_bteaaki"
 Info: irom_core0: Done "irom_core0" with 2 modules, 2 files
 Warning: Skipping generation of synopsys/vcs/vcs_setup.sh since VCS 2-step flow is not supported for specified device family
-Info: Generating the following file(s) for RIVIERA simulator in C:/dev/riscv-power-aware/quartus/irom_core0/sim/ directory:
-Info: 	common/riviera_files.tcl
 Info: Generating the following file(s) for MODELSIM simulator in C:/dev/riscv-power-aware/quartus/irom_core0/sim/ directory:
 Info: 	common/modelsim_files.tcl
+Info: Generating the following file(s) for RIVIERA simulator in C:/dev/riscv-power-aware/quartus/irom_core0/sim/ directory:
+Info: 	common/riviera_files.tcl
 Info: For information on how to simulate your IP, see the explanatory comments in the simulator-specific subdirectories under C:/dev/riscv-power-aware/quartus/irom_core0/sim/.
 Info: Regenerate these scripts whenever you make any change to any Quartus-generated IP in your project.
 Info: Finished: Create simulation model
 Info: Starting: Create simulation script
 Info: sim-script-gen --system-file=C:\dev\riscv-power-aware\quartus\irom_core0.ip --output-directory=C:/dev/riscv-power-aware/quartus/irom_core0/sim/ --use-relative-paths=true --modelsim-flow=traditional
 Warning: Skipping generation of synopsys/vcs/vcs_setup.sh since VCS 2-step flow is not supported for specified device family
-Info: Generating the following file(s) for RIVIERA simulator in C:/dev/riscv-power-aware/quartus/irom_core0/sim/ directory:
-Info: 	aldec/rivierapro_setup.tcl
-Info: 	aldec/run_rivierapro_setup.tcl
 Info: Generating the following file(s) for MODELSIM simulator in C:/dev/riscv-power-aware/quartus/irom_core0/sim/ directory:
 Info: 	mentor/msim_setup.tcl
 Info: 	mentor/run_msim_setup.tcl
+Info: Generating the following file(s) for RIVIERA simulator in C:/dev/riscv-power-aware/quartus/irom_core0/sim/ directory:
+Info: 	aldec/rivierapro_setup.tcl
+Info: 	aldec/run_rivierapro_setup.tcl
 Info: For information on how to simulate your IP, see the explanatory comments in the simulator-specific subdirectories under C:/dev/riscv-power-aware/quartus/irom_core0/sim/.
 Info: Regenerate these scripts whenever you make any change to any Quartus-generated IP in your project.
 Info: Finished: Create simulation script
@@ -38,7 +38,7 @@ Info: irom_core0: "Transforming system: irom_core0"
 Info: irom_core0: "Naming system components in system: irom_core0"
 Info: irom_core0: "Processing generation queue"
 Info: irom_core0: "Generating: irom_core0"
-Info: irom_core0: "Generating: irom_core0_rom_1port_2022_x5atbiq"
+Info: irom_core0: "Generating: irom_core0_rom_1port_2022_bteaaki"
 Info: irom_core0: Done "irom_core0" with 2 modules, 2 files
 Info: Finished: Create HDL design files for synthesis
 Info: Starting: Generate IP Core Documentation
