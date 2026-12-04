@@ -14,7 +14,7 @@
 #   <name>.lst   disassembly (check _start is at address 0)
 #   <name>.bin   raw machine code
 #   <name>.mif   ROM image
-# and copies <name>.mif to benchmarks/irom.mif, the file the ROM IP
+# and copies <name>.mif to programs/mif/<name>.mif, the file the ROM IP
 # loads in Quartus and in simulation.
 #
 # Uses programs/crt0.S, programs/link.ld and programs/bin2mif.py.
@@ -34,7 +34,8 @@ if [ ! -f "$SRC" ]; then
 fi
 
 # folder this script lives in (programs/) and the repo root above it
-PROGRAMS="$(cd "$(dirname "$0")" && pwd)"
+TOOLS="$(cd "$(dirname "$0")" && pwd)"
+PROGRAMS="$(cd "$TOOLS/.." && pwd)"
 ROOT="$(cd "$PROGRAMS/.." && pwd)"
 
 DIR="$(dirname "$SRC")"
@@ -55,16 +56,16 @@ CFLAGS="-march=rv32i -mabi=ilp32 -O2 -std=c11 -Wall -Wextra \
 
 echo "creating assembly for $SRC"
 riscv-none-elf-gcc $CFLAGS $EXTRA -I "$PROGRAMS" -I "$DIR" \
-    -T "$PROGRAMS/link.ld" "$PROGRAMS/crt0.S" "$SRC" -lgcc -S "$OUT.s"
+    -T "$PROGRAMS/link.ld" "$PROGRAMS/asm/crt0.S" "$SRC" -lgcc -S "$OUT.s"
 
 echo "compiling $SRC"
 riscv-none-elf-gcc $CFLAGS $EXTRA -I "$PROGRAMS" -I "$DIR" \
-    -T "$PROGRAMS/link.ld" "$PROGRAMS/crt0.S" "$SRC" -lgcc -o "$OUT.elf"
+    -T "$PROGRAMS/link.ld" "$PROGRAMS/asm/crt0.S" "$SRC" -lgcc -o "$OUT.elf"
 
 riscv-none-elf-objdump -d "$OUT.elf" > "$OUT.lst"
 riscv-none-elf-objcopy -O binary -j .text "$OUT.elf" "$OUT.bin"
-"$PYTHON" "$PROGRAMS/bin2mif.py" "$OUT.bin" "$OUT.mif"
+"$PYTHON" "$TOOLS/bin2mif.py" "$OUT.bin" "$OUT.mif"
 
-mkdir -p "$ROOT/benchmarks"
-cp "$OUT.mif" "$ROOT/benchmarks/irom.mif"
-echo "copied $OUT.mif to benchmarks/irom.mif"
+mkdir -p "$PROGRAMS/mif"
+cp "$OUT.mif" "$PROGRAMS/mif/$NAME.mif"
+echo "copied $OUT.mif to programs/mif/$NAME.mif"
