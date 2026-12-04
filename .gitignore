@@ -1,12 +1,4 @@
-*.qsf.backup
-*.saf
-*.qptc
-sim/gate/
-sim/altera_lnsim/
-sim/reset_release/
-sim/rom_1port_2022/
-sim/single_port_rom/
-sim/intel_user_rst_clkgate_101/
+# Quartus Build Output
 db/
 incremental_db/
 output_files/
@@ -14,7 +6,7 @@ simulation/
 greybox_tmp/
 qdb/
 dni/
-'Claude outputs'/
+tmp-clearbox/
 .qsys_edit/
 *.qws
 *.qdf
@@ -24,27 +16,68 @@ dni/
 *.jdi
 *.pin
 *.done
-*.bak
-*.qar
 *.flock
+*.qptc
+quartus/*.rpt
+quartus/*.qsf.backup
+serv_req_info.txt
+da_drc.ini
+
+# Signal Activity Files tool output except under results/
+*.saf
+!results/**/*.saf
+
+# Project archives - git history is sufficient
+*.qar
+*.qarlog
+archives/
+
+# Quartus IP
+# regenerated with Generate HDL/Analysis & Elaboration
+quartus/irom_core0/
+quartus/irom_core1/
+quartus/reset_release/
+quartus/single_port_rom/
 *_inst.vhd
+*_bb.v
+*.bsf
+*.cmp
+
+# ModelSim / QuestaSim
 work/
+sim/gate/
+sim/gate_pw_*/
+sim/altera_lnsim/
+sim/reset_release/
+sim/rom_1port_2022/
+sim/single_port_rom/
+sim/intel_user_rst_clkgate_101/
 transcript
 *.wlf
 modelsim.ini
 *.vht
-__pycache__/
-.vscode/
-Thumbs.db
-quartus/dni/
-tmp-clearbox/
-serv_req_info.txt
+sim/_rtl_window.do
+sim/_gate_vcd.do
+
+# VCDs - large and generated from scripts anyway
+*.vcd
+sim/vcd/logs/
+
+# RISC-V Toolchain output (keep .mif)
 *.elf
 *.bin
 *.lst
+# gcc -S output; hand written assembly is in
+programs/asm/
+promgrams/src/**/*.s
+programs/**/*.o
+
+# Editor / OS / misc
+.vscode/
+.dist/
+__pycache__/
+*.py[cod]
+Thumbs.db
+.DS_Store
+*.bak
 *.nuiqu.tcl.history
-*.vcd
-sim/gate_pw_*/
-sim/_rtl_window.do
-sim/_gate_vcd.do
-sim/vcd/logs/

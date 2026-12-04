@@ -69,6 +69,12 @@ architecture BEHAVIORAL of REGFILE is
 	-- output ports choose between them and WD3
 	signal BYP1, BYP2			:	std_logic;
 	
+	-- previous-cycle write bypass
+	signal PREV_WE			:	std_logic	:=	'0';
+	signal PREV_WA			:	std_logic_vector(4 downto 0)	:=	(others => '0');
+	signal PREV_WD			:	std_logic_vector(31 downto 0)	:=	(others => '0');
+	signal PBYP1, PBYP2	:	std_logic;
+	
 begin
 	-- read enable
 	-- ready copy k only if the IF/ID instruction reads rs_k (output is
@@ -94,6 +100,20 @@ begin
 		RAM_WD	<=	(others => '0') when '1',
 						WD3	when others;
 						
+	-- remember instruction the write committed before rising edge
+	PREV_WRITE:	process(CLK)
+	begin
+		if rising_edge(CLK) then
+			PREV_WE	<=	WR_VALID;
+			PREV_WA	<=	A3;
+			PREV_WD	<=	WD3;
+		end if;
+	end process PREV_WRITE;
+	
+	-- previous bypass logic
+	PBYP1	<=	'1' when (PREV_WE = '1' and PREV_WA = A1) else '0';
+	PBYP2	<=	'1' when (PREV_WE = '1' and PREV_WA = A2) else '0';
+	
 	-- reset clear counter
 	CLEAR_COUNTER:	process(CLK)
 	begin
@@ -154,9 +174,11 @@ begin
 	-- then the RAM output
 	RD1	<=	(others => '0') when USE_A1 = '0' else
 				WD3 when BYP1 = '1' else
+				PREV_WD when PBYP1 = '1' else
 				RAM_Q1;
 				
 	RD2	<=	(others => '0') when USE_A2 = '0' else
 				WD3 when BYP2 = '1' else
+				PREV_WD when PBYP2 = '1' else
 				RAM_Q2;
 end architecture BEHAVIORAL;
