@@ -17,7 +17,7 @@
 # and copies <name>.mif to programs/mif/<name>.mif, the file the ROM IP
 # loads in Quartus and in simulation.
 #
-# Uses programs/crt0.S, programs/link.ld and programs/bin2mif.py.
+# Uses programs/asm/crt0.S, programs/link.ld and programs/tools/bin2mif.py.
 # The compiler flags are fixed: every program, every build, the same.
 # ======================================================================
 set -e
