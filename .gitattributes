@@ -1,0 +1,4 @@
+# Normalize line endings so Quartus rewriting its config files makes no phantom diffs
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
