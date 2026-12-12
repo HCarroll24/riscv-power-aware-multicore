@@ -1,0 +1,27 @@
+Cross-config check (cycles and checksum must match):
+  power_alu     OK        9013 cycles, checksum 7FE6530D
+  power_branch  OK        10606 cycles, checksum 5FC931D5
+  power_chase   OK        6932 cycles, checksum 2FBFD040
+  power_mem     OK        4103 cycles, checksum CE83201F
+  power_spin    OK        6674 cycles, checksum 00000000
+
+Core dynamic power, mW (everything under SINGLE_CORE, ROM included; mean over seeds)
+  program       comparison      reference       test    change
+  power_alu     H1 regfile          6.414      4.886    -23.8%
+  power_alu     H2 shifter          4.886      4.512     -7.6%
+  power_alu     H2 comparator       4.886      4.935     +1.0%
+  power_branch  H1 regfile          6.346      4.573    -27.9%
+  power_branch  H2 shifter          4.573      4.028    -11.9%
+  power_branch  H2 comparator       4.573      4.663     +2.0%
+  power_chase   H1 regfile          4.678      2.715    -42.0%
+  power_chase   H2 shifter          2.715      2.608     -3.9%
+  power_chase   H2 comparator       2.715      2.745     +1.1%
+  power_mem     H1 regfile          5.537      4.616    -16.6%
+  power_mem     H2 shifter          4.616      3.967    -14.1%
+  power_mem     H2 comparator       4.616      4.650     +0.7%
+  power_spin    H1 regfile          5.123      4.045    -21.0%
+  power_spin    H2 shifter          4.045      3.298    -18.5%
+  power_spin    H2 comparator       4.045      4.173     +3.2%
+
+Rows printed as 0.001 W are rounded to 1 mW; see core_rounding_error_mw in summary.csv.
+Commit(s): 9603977a4f6f991979766b5a6a08cad40be98435

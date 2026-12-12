@@ -1,0 +1,5 @@
+revision,alms,registers,ram_blocks,block_memory_bits,setup_slack_ns
+pm_ff_none_s1,1706,1779,15,262144,12.946
+pm_m20k_br_s1,959,815,17,264192,6.796
+pm_m20k_none_s1,924,759,17,264192,7.511
+pm_m20k_sh_s1,909,795,17,264192,6.534

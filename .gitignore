@@ -48,3 +48,6 @@ sim/gate_pw_*/
 sim/_rtl_window.do
 sim/_gate_vcd.do
 sim/vcd/logs/
+power_matrix/vcd/
+power_matrix/gate_pm_*/
+power_matrix/backup/

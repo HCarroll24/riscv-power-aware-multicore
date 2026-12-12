@@ -1,0 +1,16 @@
+{
+  "config": "ff_none",
+  "seed": 1,
+  "revision": "pm_ff_none_s1",
+  "program": "power_mem",
+  "rtl_start_ns": 230.0,
+  "rtl_end_ns": 82290.0,
+  "gate_offset_ns": 0.0,
+  "start_ns": 230,
+  "end_ns": 82290,
+  "cycles": 4103,
+  "checksum": "CE83201F",
+  "vcd": "power_matrix/vcd/ff_none_s1/power_mem.vcd",
+  "commit": "9603977a4f6f991979766b5a6a08cad40be98435",
+  "uncommitted_changes": 0
+}

@@ -1,0 +1,336 @@
+note: HEAD is 9603977, tag single-core-power-optimized is 09df414. Fine if the only new commit is this script.
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_compile.do
+      done in 6 s, log: rtl_compile_ff_none.log
+
+=== config ff_none, seed 1 (revision pm_ff_none_s1)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_sh.EXE --flow compile multicorecpu -c pm_ff_none_s1
+      done in 241 s, log: compile_ff_none_s1.log
+  -- power_spin
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 7 s, log: rtl_ff_none_power_spin.log
+      RTL window 270 - 133750 ns (6674 cycles), checksum 00000000
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_ff_none_s1
+      done in 6 s, log: eda_ff_none_s1_power_spin.log
+      fit check OK (shifter hold False, comparator hold False, regfile ff)
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 406 s, log: gate_ff_none_s1_power_spin.log
+      wrote power_matrix\vcd\ff_none_s1\power_spin.vcd (30 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_ff_none_s1
+      done in 38 s, log: pow_ff_none_s1_power_spin.log
+      core dynamic power 5.123 mW (+/- 0.0 mW rounding)
+  -- power_alu
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 5 s, log: rtl_ff_none_power_alu.log
+      RTL window 250 - 180510 ns (9013 cycles), checksum 7FE6530D
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_ff_none_s1 --update_mif
+      done in 17 s, log: update_mif_ff_none_s1_power_alu.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_ff_none_s1
+      done in 10 s, log: eda_ff_none_s1_power_alu.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 547 s, log: gate_ff_none_s1_power_alu.log
+      wrote power_matrix\vcd\ff_none_s1\power_alu.vcd (34 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_ff_none_s1
+      done in 39 s, log: pow_ff_none_s1_power_alu.log
+      core dynamic power 6.414 mW (+/- 0.0 mW rounding)
+  -- power_mem
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 4 s, log: rtl_ff_none_power_mem.log
+      RTL window 230 - 82290 ns (4103 cycles), checksum CE83201F
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_ff_none_s1 --update_mif
+      done in 17 s, log: update_mif_ff_none_s1_power_mem.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_ff_none_s1
+      done in 12 s, log: eda_ff_none_s1_power_mem.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 224 s, log: gate_ff_none_s1_power_mem.log
+      wrote power_matrix\vcd\ff_none_s1\power_mem.vcd (14 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_ff_none_s1
+      done in 35 s, log: pow_ff_none_s1_power_mem.log
+      core dynamic power 5.537 mW (+/- 0.0 mW rounding)
+  -- power_branch
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 5 s, log: rtl_ff_none_power_branch.log
+      RTL window 230 - 212350 ns (10606 cycles), checksum 5FC931D5
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_ff_none_s1 --update_mif
+      done in 17 s, log: update_mif_ff_none_s1_power_branch.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_ff_none_s1
+      done in 8 s, log: eda_ff_none_s1_power_branch.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 611 s, log: gate_ff_none_s1_power_branch.log
+      wrote power_matrix\vcd\ff_none_s1\power_branch.vcd (40 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_ff_none_s1
+      done in 25 s, log: pow_ff_none_s1_power_branch.log
+      core dynamic power 6.346 mW (+/- 0.0 mW rounding)
+  -- power_chase
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 4 s, log: rtl_ff_none_power_chase.log
+      RTL window 230 - 138870 ns (6932 cycles), checksum 2FBFD040
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_ff_none_s1 --update_mif
+      done in 15 s, log: update_mif_ff_none_s1_power_chase.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_ff_none_s1
+      done in 6 s, log: eda_ff_none_s1_power_chase.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 342 s, log: gate_ff_none_s1_power_chase.log
+      wrote power_matrix\vcd\ff_none_s1\power_chase.vcd (20 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_ff_none_s1
+      done in 27 s, log: pow_ff_none_s1_power_chase.log
+      core dynamic power 4.678 mW (+/- 0.0 mW rounding)
+    elapsed so far: 45 min
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_compile.do
+      done in 4 s, log: rtl_compile_m20k_none.log
+
+=== config m20k_none, seed 1 (revision pm_m20k_none_s1)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_sh.EXE --flow compile multicorecpu -c pm_m20k_none_s1
+      done in 249 s, log: compile_m20k_none_s1.log
+  -- power_spin
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 7 s, log: rtl_m20k_none_power_spin.log
+      RTL window 270 - 133750 ns (6674 cycles), checksum 00000000
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_none_s1
+      done in 6 s, log: eda_m20k_none_s1_power_spin.log
+      fit check OK (shifter hold False, comparator hold False, regfile m20k)
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 302 s, log: gate_m20k_none_s1_power_spin.log
+      wrote power_matrix\vcd\m20k_none_s1\power_spin.vcd (30 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_none_s1
+      done in 24 s, log: pow_m20k_none_s1_power_spin.log
+      core dynamic power 4.045 mW (+/- 0.0 mW rounding)
+  -- power_alu
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 5 s, log: rtl_m20k_none_power_alu.log
+      RTL window 250 - 180510 ns (9013 cycles), checksum 7FE6530D
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_m20k_none_s1 --update_mif
+      done in 15 s, log: update_mif_m20k_none_s1_power_alu.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_none_s1
+      done in 7 s, log: eda_m20k_none_s1_power_alu.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 329 s, log: gate_m20k_none_s1_power_alu.log
+      wrote power_matrix\vcd\m20k_none_s1\power_alu.vcd (35 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_none_s1
+      done in 24 s, log: pow_m20k_none_s1_power_alu.log
+      core dynamic power 4.886 mW (+/- 0.0 mW rounding)
+  -- power_mem
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 4 s, log: rtl_m20k_none_power_mem.log
+      RTL window 230 - 82290 ns (4103 cycles), checksum CE83201F
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_m20k_none_s1 --update_mif
+      done in 16 s, log: update_mif_m20k_none_s1_power_mem.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_none_s1
+      done in 8 s, log: eda_m20k_none_s1_power_mem.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 167 s, log: gate_m20k_none_s1_power_mem.log
+      wrote power_matrix\vcd\m20k_none_s1\power_mem.vcd (16 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_none_s1
+      done in 23 s, log: pow_m20k_none_s1_power_mem.log
+      core dynamic power 4.616 mW (+/- 0.0 mW rounding)
+  -- power_branch
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 6 s, log: rtl_m20k_none_power_branch.log
+      RTL window 230 - 212350 ns (10606 cycles), checksum 5FC931D5
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_m20k_none_s1 --update_mif
+      done in 16 s, log: update_mif_m20k_none_s1_power_branch.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_none_s1
+      done in 6 s, log: eda_m20k_none_s1_power_branch.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 379 s, log: gate_m20k_none_s1_power_branch.log
+      wrote power_matrix\vcd\m20k_none_s1\power_branch.vcd (39 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_none_s1
+      done in 24 s, log: pow_m20k_none_s1_power_branch.log
+      core dynamic power 4.573 mW (+/- 0.0 mW rounding)
+  -- power_chase
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 4 s, log: rtl_m20k_none_power_chase.log
+      RTL window 230 - 138870 ns (6932 cycles), checksum 2FBFD040
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_m20k_none_s1 --update_mif
+      done in 15 s, log: update_mif_m20k_none_s1_power_chase.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_none_s1
+      done in 6 s, log: eda_m20k_none_s1_power_chase.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 157 s, log: gate_m20k_none_s1_power_chase.log
+      wrote power_matrix\vcd\m20k_none_s1\power_chase.vcd (12 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_none_s1
+      done in 21 s, log: pow_m20k_none_s1_power_chase.log
+      core dynamic power 2.715 mW (+/- 0.0 mW rounding)
+    elapsed so far: 75 min
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_compile.do
+      done in 4 s, log: rtl_compile_m20k_sh.log
+
+=== config m20k_sh, seed 1 (revision pm_m20k_sh_s1)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_sh.EXE --flow compile multicorecpu -c pm_m20k_sh_s1
+      done in 222 s, log: compile_m20k_sh_s1.log
+  -- power_spin
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 6 s, log: rtl_m20k_sh_power_spin.log
+      RTL window 270 - 133750 ns (6674 cycles), checksum 00000000
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_sh_s1
+      done in 6 s, log: eda_m20k_sh_s1_power_spin.log
+      fit check OK (shifter hold True, comparator hold False, regfile m20k)
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 234 s, log: gate_m20k_sh_s1_power_spin.log
+      wrote power_matrix\vcd\m20k_sh_s1\power_spin.vcd (28 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_sh_s1
+      done in 22 s, log: pow_m20k_sh_s1_power_spin.log
+      core dynamic power 3.298 mW (+/- 0.0 mW rounding)
+  -- power_alu
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 5 s, log: rtl_m20k_sh_power_alu.log
+      RTL window 250 - 180510 ns (9013 cycles), checksum 7FE6530D
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_m20k_sh_s1 --update_mif
+      done in 14 s, log: update_mif_m20k_sh_s1_power_alu.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_sh_s1
+      done in 6 s, log: eda_m20k_sh_s1_power_alu.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 279 s, log: gate_m20k_sh_s1_power_alu.log
+      wrote power_matrix\vcd\m20k_sh_s1\power_alu.vcd (32 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_sh_s1
+      done in 21 s, log: pow_m20k_sh_s1_power_alu.log
+      core dynamic power 4.512 mW (+/- 0.0 mW rounding)
+  -- power_mem
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 3 s, log: rtl_m20k_sh_power_mem.log
+      RTL window 230 - 82290 ns (4103 cycles), checksum CE83201F
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_m20k_sh_s1 --update_mif
+      done in 14 s, log: update_mif_m20k_sh_s1_power_mem.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_sh_s1
+      done in 6 s, log: eda_m20k_sh_s1_power_mem.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 125 s, log: gate_m20k_sh_s1_power_mem.log
+      wrote power_matrix\vcd\m20k_sh_s1\power_mem.vcd (14 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_sh_s1
+      done in 22 s, log: pow_m20k_sh_s1_power_mem.log
+      core dynamic power 3.967 mW (+/- 0.0 mW rounding)
+  -- power_branch
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 5 s, log: rtl_m20k_sh_power_branch.log
+      RTL window 230 - 212350 ns (10606 cycles), checksum 5FC931D5
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_m20k_sh_s1 --update_mif
+      done in 14 s, log: update_mif_m20k_sh_s1_power_branch.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_sh_s1
+      done in 6 s, log: eda_m20k_sh_s1_power_branch.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 309 s, log: gate_m20k_sh_s1_power_branch.log
+      wrote power_matrix\vcd\m20k_sh_s1\power_branch.vcd (34 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_sh_s1
+      done in 22 s, log: pow_m20k_sh_s1_power_branch.log
+      core dynamic power 4.028 mW (+/- 0.0 mW rounding)
+  -- power_chase
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 4 s, log: rtl_m20k_sh_power_chase.log
+      RTL window 230 - 138870 ns (6932 cycles), checksum 2FBFD040
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_m20k_sh_s1 --update_mif
+      done in 14 s, log: update_mif_m20k_sh_s1_power_chase.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_sh_s1
+      done in 6 s, log: eda_m20k_sh_s1_power_chase.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 139 s, log: gate_m20k_sh_s1_power_chase.log
+      wrote power_matrix\vcd\m20k_sh_s1\power_chase.vcd (10 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_sh_s1
+      done in 21 s, log: pow_m20k_sh_s1_power_chase.log
+      core dynamic power 2.608 mW (+/- 0.0 mW rounding)
+    elapsed so far: 100 min
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_compile.do
+      done in 4 s, log: rtl_compile_m20k_br.log
+
+=== config m20k_br, seed 1 (revision pm_m20k_br_s1)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_sh.EXE --flow compile multicorecpu -c pm_m20k_br_s1
+      done in 210 s, log: compile_m20k_br_s1.log
+  -- power_spin
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 5 s, log: rtl_m20k_br_power_spin.log
+      RTL window 270 - 133750 ns (6674 cycles), checksum 00000000
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_br_s1
+      done in 6 s, log: eda_m20k_br_s1_power_spin.log
+      fit check OK (shifter hold False, comparator hold True, regfile m20k)
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 297 s, log: gate_m20k_br_s1_power_spin.log
+      wrote power_matrix\vcd\m20k_br_s1\power_spin.vcd (31 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_br_s1
+      done in 22 s, log: pow_m20k_br_s1_power_spin.log
+      core dynamic power 4.173 mW (+/- 0.0 mW rounding)
+  -- power_alu
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 4 s, log: rtl_m20k_br_power_alu.log
+      RTL window 250 - 180510 ns (9013 cycles), checksum 7FE6530D
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_m20k_br_s1 --update_mif
+      done in 14 s, log: update_mif_m20k_br_s1_power_alu.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_br_s1
+      done in 6 s, log: eda_m20k_br_s1_power_alu.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 304 s, log: gate_m20k_br_s1_power_alu.log
+      wrote power_matrix\vcd\m20k_br_s1\power_alu.vcd (36 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_br_s1
+      done in 22 s, log: pow_m20k_br_s1_power_alu.log
+      core dynamic power 4.935 mW (+/- 0.0 mW rounding)
+  -- power_mem
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 3 s, log: rtl_m20k_br_power_mem.log
+      RTL window 230 - 82290 ns (4103 cycles), checksum CE83201F
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_m20k_br_s1 --update_mif
+      done in 14 s, log: update_mif_m20k_br_s1_power_mem.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_br_s1
+      done in 6 s, log: eda_m20k_br_s1_power_mem.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 149 s, log: gate_m20k_br_s1_power_mem.log
+      wrote power_matrix\vcd\m20k_br_s1\power_mem.vcd (15 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_br_s1
+      done in 22 s, log: pow_m20k_br_s1_power_mem.log
+      core dynamic power 4.650 mW (+/- 0.0 mW rounding)
+  -- power_branch
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 5 s, log: rtl_m20k_br_power_branch.log
+      RTL window 230 - 212350 ns (10606 cycles), checksum 5FC931D5
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_m20k_br_s1 --update_mif
+      done in 14 s, log: update_mif_m20k_br_s1_power_branch.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_br_s1
+      done in 6 s, log: eda_m20k_br_s1_power_branch.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 367 s, log: gate_m20k_br_s1_power_branch.log
+      wrote power_matrix\vcd\m20k_br_s1\power_branch.vcd (41 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_br_s1
+      done in 22 s, log: pow_m20k_br_s1_power_branch.log
+      core dynamic power 4.663 mW (+/- 0.0 mW rounding)
+  -- power_chase
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _pm_rtl_window.do
+      done in 4 s, log: rtl_m20k_br_power_chase.log
+      RTL window 230 - 138870 ns (6932 cycles), checksum 2FBFD040
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_cdb.EXE multicorecpu -c pm_m20k_br_s1 --update_mif
+      done in 14 s, log: update_mif_m20k_br_s1_power_chase.log
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_eda.EXE multicorecpu -c pm_m20k_br_s1
+      done in 6 s, log: eda_m20k_br_s1_power_chase.log
+    $ C:\altera_pro\25.1\questa_fse\win64\vsim.EXE -c -do _gate_vcd.do
+      done in 156 s, log: gate_m20k_br_s1_power_chase.log
+      wrote power_matrix\vcd\m20k_br_s1\power_chase.vcd (11 MB)
+    $ C:\altera_pro\25.1\quartus\bin64\quartus_pow.EXE --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_br_s1
+      done in 21 s, log: pow_m20k_br_s1_power_chase.log
+      core dynamic power 2.745 mW (+/- 0.0 mW rounding)
+    elapsed so far: 129 min
+restored multicorecpu.qpf, irom.mif
+
+Cross-config check (cycles and checksum must match):
+  power_alu     OK        9013 cycles, checksum 7FE6530D
+  power_branch  OK        10606 cycles, checksum 5FC931D5
+  power_chase   OK        6932 cycles, checksum 2FBFD040
+  power_mem     OK        4103 cycles, checksum CE83201F
+  power_spin    OK        6674 cycles, checksum 00000000
+
+Core dynamic power, mW (everything under SINGLE_CORE, ROM included; mean over seeds)
+  program       comparison      reference       test    change
+  power_alu     H1 regfile          6.414      4.886    -23.8%
+  power_alu     H2 shifter          4.886      4.512     -7.6%
+  power_alu     H2 comparator       4.886      4.935     +1.0%
+  power_branch  H1 regfile          6.346      4.573    -27.9%
+  power_branch  H2 shifter          4.573      4.028    -11.9%
+  power_branch  H2 comparator       4.573      4.663     +2.0%
+  power_chase   H1 regfile          4.678      2.715    -42.0%
+  power_chase   H2 shifter          2.715      2.608     -3.9%
+  power_chase   H2 comparator       2.715      2.745     +1.1%
+  power_mem     H1 regfile          5.537      4.616    -16.6%
+  power_mem     H2 shifter          4.616      3.967    -14.1%
+  power_mem     H2 comparator       4.616      4.650     +0.7%
+  power_spin    H1 regfile          5.123      4.045    -21.0%
+  power_spin    H2 shifter          4.045      3.298    -18.5%
+  power_spin    H2 comparator       4.045      4.173     +3.2%
+
+Rows printed as 0.001 W are rounded to 1 mW; see core_rounding_error_mw in summary.csv.
+Commit(s): 9603977a4f6f991979766b5a6a08cad40be98435
+
+results in power_matrix\results
