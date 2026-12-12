@@ -1,0 +1,47 @@
+Info: *******************************************************************
+Info: Running Quartus Prime Power Analyzer
+    Info: Version 25.1.0 Build 129 03/26/2025 Patches 0.36 SC Pro Edition
+    Info: Copyright (C) 2025  Altera Corporation. All rights reserved.
+    Info: Your use of Altera Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Altera Program License 
+    Info: Subscription Agreement, the Altera Quartus Prime License Agreement,
+    Info: the Altera IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Altera and sold by Altera or its authorized distributors.  Please
+    Info: refer to the Altera Software License Subscription Agreements 
+    Info: on the Quartus Prime software download page.
+    Info: Processing started: Fri Dec 11 20:13:39 2026
+    Info: System process ID: 9408
+Info: Command: quartus_pow --read_settings_files=on --write_settings_files=off multicorecpu -c pm_ff_none_s1
+Info (16677): Loading final database.
+Info (16734): Loading "final" snapshot for partition "root_partition".
+Info (16734): Loading "final" snapshot for partition "auto_fab_0".
+Info (16678): Successfully loaded final database: elapsed time is 00:00:05.
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 100 degrees C
+Info (20170): Starting scan of VCD file ../power_matrix/vcd/ff_none_s1/power_alu.vcd (250.0 ns to 180.5 us) for signal static probabilities and transition densities
+Info (20171): Finished scan of VCD file ../power_matrix/vcd/ff_none_s1/power_alu.vcd (250.0 ns to 180.5 us) for signal static probabilities and transition densities
+Info (19539): Reading the HDL-embedded SDC files elapsed 00:00:00.
+Info (332104): Reading SDC File: 'multicorecpu.sdc'
+Info (19449): Reading SDC files elapsed 00:00:00.
+Info (332143): No user constrained clock uncertainty found in the design. Calling "derive_clock_uncertainty"
+Warning (332158): Clock uncertainty characteristics of the Agilex 3 device family are preliminary
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (20153): Created Signal Activity File pm_ff_none_s1.saf
+Info (215037): Detailed signal activity file source information is not written to output Signal Activity File.
+Critical Warning (22596): The specified typical device power characteristics should not be used for regulator sizing.
+Warning (22299): The power calculated in the constant junction temperature mode is not representative of actual power during use. It is unlikely that all components of the die are at uniform temperature during normal operation. For more representative power, use the other calculation modes that utilize the thermal calculator.
+Warning (18291): Timing characteristics of device A3CZ135BB18AE7S are preliminary
+Info (21674): Created Power and Thermal Calculator export file "C:/dev/riscv-power-aware/quartus/pm_ff_none_s1.qptc"
+Info (215049): Average toggle rate for this design is 6.969 millions of transitions / sec.
+Info (215031): Total on-chip power estimate for the design is 562.56 mW.
+Info: Quartus Prime Power Analyzer was successful. 0 errors, 4 warnings
+    Info: Peak virtual memory: 3507 megabytes
+    Info: Processing ended: Fri Dec 11 20:14:16 2026
+    Info: Elapsed time: 00:00:37
+    Info: System process ID: 9408

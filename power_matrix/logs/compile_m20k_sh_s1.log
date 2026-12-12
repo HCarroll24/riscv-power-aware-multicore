@@ -1,0 +1,701 @@
+Info: *******************************************************************
+Info: Running Quartus Prime Shell
+    Info: Version 25.1.0 Build 129 03/26/2025 Patches 0.36 SC Pro Edition
+    Info: Copyright (C) 2025  Altera Corporation. All rights reserved.
+    Info: Your use of Altera Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Altera Program License 
+    Info: Subscription Agreement, the Altera Quartus Prime License Agreement,
+    Info: the Altera IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Altera and sold by Altera or its authorized distributors.  Please
+    Info: refer to the Altera Software License Subscription Agreements 
+    Info: on the Quartus Prime software download page.
+    Info: Processing started: Fri Dec 11 21:07:17 2026
+    Info: System process ID: 22124
+Info: Command: quartus_sh --flow compile multicorecpu -c pm_m20k_sh_s1
+Info: Quartus(args): compile multicorecpu -c pm_m20k_sh_s1
+Info: Project Name = C:/dev/riscv-power-aware/quartus/multicorecpu
+Info: Revision Name = pm_m20k_sh_s1
+Info: 2026-12-11 21:07:18 worker[0] started.
+Info: Run task: IP Generation
+Info: *******************************************************************
+Info: Running Quartus Prime IP Generation Tool
+    Info: Version 25.1.0 Build 129 03/26/2025 Patches 0.36 SC Pro Edition
+    Info: Processing started: Fri Dec 11 21:07:19 2026
+    Info: System process ID: 18284
+Info: Command: quartus_ipgenerate multicorecpu -c pm_m20k_sh_s1 --run_default_mode_op
+Info: Found 2 IP file(s) in the project.
+    Info: IP file C:/dev/riscv-power-aware/quartus/single_port_rom.ip was found in the project.
+    Info: IP file C:/dev/riscv-power-aware/quartus/reset_release.ip was found in the project.
+Info: Finished generating IP file(s) in the project.
+    Info: Previously generated synthesis files were detected in the Platform Designer IP file generation directory (C:/dev/riscv-power-aware/quartus/./single_port_rom).
+    Info: Skipped generation of synthesis files for the Platform Designer IP file single_port_rom.ip based on the current regeneration policy setting (Tools/Options/IP Settings).
+    Info: Previously generated synthesis files were detected in the Platform Designer IP file generation directory (C:/dev/riscv-power-aware/quartus/./reset_release).
+    Info: Skipped generation of synthesis files for the Platform Designer IP file reset_release.ip based on the current regeneration policy setting (Tools/Options/IP Settings).
+Info: Quartus Prime IP Generation Tool was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 367 megabytes
+    Info: Processing ended: Fri Dec 11 21:07:20 2026
+    Info: Elapsed time: 00:00:01
+    Info: System process ID: 18284
+Info: Run task: Analysis & Synthesis
+Info: *******************************************************************
+Info: Running Quartus Prime Synthesis
+    Info: Version 25.1.0 Build 129 03/26/2025 Patches 0.36 SC Pro Edition
+    Info: Processing started: Fri Dec 11 21:07:21 2026
+    Info: System process ID: 15844
+Info: Command: quartus_syn --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_sh_s1
+Info: qis_default_flow_script.tcl version: #1
+Info: Initializing Synthesis...
+Info: Project = "multicorecpu"
+Info: Revision = "pm_m20k_sh_s1"
+Info (21958): Initialized Quartus Message Database
+Info (16303): Aggressive Power optimization mode selected -- dynamic power will be prioritized at the potential cost of reduced timing performance and increased compilation time
+Info: Analyzing source files
+Info: Elaborating from top-level entity "multicorecpu"
+Info (18235): Library search order is as follows: "rom_1port_2022; intel_user_rst_clkgate_101; single_port_rom; reset_release". Quartus will look for undefined design units in your libraries in that order. To modify the ordering, please specify a semi-colon separated library list using the assignment LIBRARY_SEARCH_ORDER.
+Info (23145): Top design generic 'sh_isolate' set with value 'true' from user settings File: C Line: 0
+Info (23145): Top design generic 'br_comp_isolate' set with value 'false' from user settings File: C Line: 0
+Info (19337): VHDL info at multicorecpu.vhd(23): executing entity "MULTICORECPU(br_comp_isolate=false)" with architecture "STRUCTURAL" File: C:/dev/riscv-power-aware/power_matrix/src/m20k_sh/multicorecpu.vhd Line: 23
+Info (19337): VHDL info at reset_release.vhd(10): executing entity "reset_release" with architecture "rtl" File: C:/dev/riscv-power-aware/quartus/reset_release/synth/reset_release.vhd Line: 10
+Info (19337): VHDL info at altera_agilex_config_reset_release_endpoint.vhd(122): executing entity "altera_agilex_config_reset_release_endpoint" with architecture "rtl" File: c:/altera_pro/25.1/quartus/libraries/megafunctions/altera_agilex_config_reset_release_endpoint.vhd Line: 122
+Info (19337): VHDL info at altera_fabric_endpoint.vhd(126): executing entity "altera_fabric_endpoint(send_width=0,receive_width=1,settings="{fabric agilex_config_reset_release dir agent psig 142e1a3c}")(1,60)" with architecture "rtl" File: c:/altera_pro/25.1/quartus/libraries/megafunctions/altera_fabric_endpoint.vhd Line: 126
+Info (19337): VHDL info at synchronizer.vhd(19): executing entity "SYNCHRONIZER" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/fpga/synchronizer.vhd Line: 19
+Info (19337): VHDL info at pipeline.vhd(37): executing entity "PIPELINE(br_comp_isolate=false)" with architecture "STRUCTURAL" File: C:/dev/riscv-power-aware/rtl/pipeline/pipeline.vhd Line: 37
+Info (19337): VHDL info at fetch.vhd(36): executing entity "FETCH" with architecture "STRUCTURAL" File: C:/dev/riscv-power-aware/rtl/pipeline/fetch.vhd Line: 36
+Info (19337): VHDL info at pc_sel_logic.vhd(25): executing entity "PC_SEL_LOGIC" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/core/pc_sel_logic.vhd Line: 25
+Info (19337): VHDL info at busmux5to1.vhd(13): executing entity "BUSMUX5TO1" with architecture "multiplexer" File: C:/dev/riscv-power-aware/rtl/core/busmux5to1.vhd Line: 13
+Info (19337): VHDL info at reg32.vhd(29): executing entity "REG32" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/pipeline/reg32.vhd Line: 29
+Info (19337): VHDL info at adder.vhd(26): executing entity "ADDER" with architecture "DATAFLOW" File: C:/dev/riscv-power-aware/rtl/core/adder.vhd Line: 26
+Info (19337): VHDL info at single_port_rom.vhd(10): executing entity "single_port_rom" with architecture "rtl" File: C:/dev/riscv-power-aware/quartus/single_port_rom/synth/single_port_rom.vhd Line: 10
+Info (19337): VHDL info at bht.vhd(44): executing entity "BHT" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/core/bht.vhd Line: 44
+Info (19337): VHDL info at branch_target_calc.vhd(24): executing entity "BRANCH_TARGET_CALC" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/core/branch_target_calc.vhd Line: 24
+Info (19337): VHDL info at regn.vhd(28): executing entity "REGN" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/pipeline/regn.vhd Line: 28
+Info (19337): VHDL info at reg1.vhd(26): executing entity "REG1" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/pipeline/reg1.vhd Line: 26
+Info (19337): VHDL info at decode.vhd(54): executing entity "DECODE" with architecture "STRUCTURAL" File: C:/dev/riscv-power-aware/rtl/pipeline/decode.vhd Line: 54
+Info (19337): VHDL info at control_unit.vhd(30): executing entity "CONTROL_UNIT" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/core/control_unit.vhd Line: 30
+Info (19337): VHDL info at imm_gen.vhd(26): executing entity "IMM_GEN" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/core/imm_gen.vhd Line: 26
+Info (19337): VHDL info at rs_decode.vhd(22): executing entity "RS_DECODE" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/core/rs_decode.vhd Line: 22
+Info (19337): VHDL info at regfile.vhd(30): executing entity "REGFILE" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/core/regfile.vhd Line: 30
+Info (19337): VHDL info at hazard_control_unit.vhd(14): executing entity "HAZARD_CONTROL_UNIT" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/pipeline/hazard_control_unit.vhd Line: 14
+Info (19337): VHDL info at forwarding_unit.vhd(30): executing entity "FORWARDING_UNIT" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/core/forwarding_unit.vhd Line: 30
+Info (19337): VHDL info at busmux4to1.vhd(13): executing entity "busmux4to1" with architecture "multiplexer" File: C:/dev/riscv-power-aware/rtl/core/busmux4to1.vhd Line: 13
+Info (19337): VHDL info at regn.vhd(28): executing entity "REGN(width=5)" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/pipeline/regn.vhd Line: 28
+Info (19337): VHDL info at regn.vhd(28): executing entity "REGN(width=3)" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/pipeline/regn.vhd Line: 28
+Info (19337): VHDL info at regn.vhd(28): executing entity "REGN(width=4)" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/pipeline/regn.vhd Line: 28
+Info (19337): VHDL info at regn.vhd(28): executing entity "REGN(width=2)" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/pipeline/regn.vhd Line: 28
+Info (19337): VHDL info at execute.vhd(38): executing entity "EXECUTE" with architecture "STRUCTURAL" File: C:/dev/riscv-power-aware/rtl/pipeline/execute.vhd Line: 38
+Info (19337): VHDL info at alu.vhd(26): executing entity "ALU" with architecture "DATAFLOW" File: C:/dev/riscv-power-aware/rtl/core/alu.vhd Line: 26
+Info (19337): VHDL info at branch_comp.vhd(25): executing entity "BRANCH_COMP" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/core/branch_comp.vhd Line: 25
+Info (19337): VHDL info at memory.vhd(31): executing entity "MEMORY" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/pipeline/memory.vhd Line: 31
+Info (19337): VHDL info at data_bus.vhd(30): executing entity "DATA_BUS" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/fpga/data_bus.vhd Line: 30
+Info (19337): VHDL info at dmem.vhd(26): executing entity "DMEM" with architecture "INFERRED" File: C:/dev/riscv-power-aware/rtl/core/dmem.vhd Line: 26
+Info (19337): VHDL info at mmio.vhd(35): executing entity "MMIO" with architecture "BEHAVIORAL" File: C:/dev/riscv-power-aware/rtl/mmio.vhd Line: 35
+Info (17555): VHDL info at reset_release.vhd(16): re-analyze unit rtl since unit intel_user_rst_clkgate is overwritten or removed File: C:/dev/riscv-power-aware/quartus/reset_release/synth/reset_release.vhd Line: 16
+Info: Found 38 design entities
+Info: There are 76 partitions after elaboration.
+Info: Running rule checking for Agilex5 protocol IPs...
+Info (11170): Starting IP generation for the debug fabric: alt_sld_fab_0.
+Info (11172): ***************************************************************
+Info (11172): Quartus is a registered trademark of Intel Corporation in the
+Info (11172): US and other countries.  Portions of the Quartus Prime software
+Info (11172): Code, and other portions of the code included in this download
+Info (11172): Or on this DVD, are licensed to Intel Corporation and are the
+Info (11172): Copyrighted property of third parties. For license details,
+Info (11172): Refer to the End User License Agreement at
+Info (11172): Http://fpgasoftware.intel.com/eula.
+Info (11172): ***************************************************************
+Info (11172): Add_instance splitter altera_sld_splitter
+Info (11172): Set_instance_parameter_value splitter ADD_INTERFACE_ASGN 1
+Info (11172): Add_instance agilexconfigreset intel_agilex_reset_release_from_sdm
+Info (11172): Set_instance_parameter_value agilexconfigreset SETTINGS {{} }
+Info (11172): Set_instance_parameter_value agilexconfigreset COUNT 1
+Info (11172): Set_instance_parameter_value splitter FRAGMENTS {{{name conf_reset type reset dir end ports { {conf_reset reset in 1 0} } properties { {synchronousEdges {None} } } } } }
+Info (11172): Add_connection agilexconfigreset.conf_reset_0 splitter.conf_reset_0 reset
+Info (11172): Set_parameter_value COMPOSED_SETTINGS {{fabric agilex_config_reset_release dir agent} }
+Info (11172): Add_instance splitter altera_sld_splitter
+Info (11172): Set_instance_parameter_value splitter ADD_INTERFACE_ASGN 1
+Info (11172): Add_instance agilexconfigreset intel_agilex_reset_release_from_sdm
+Info (11172): Set_instance_parameter_value agilexconfigreset SETTINGS {{} }
+Info (11172): Set_instance_parameter_value agilexconfigreset COUNT 1
+Info (11172): Set_instance_parameter_value splitter FRAGMENTS {{{name conf_reset type reset dir end ports { {conf_reset reset in 1 0} } properties { {synchronousEdges {None} } } } } }
+Info (11172): Add_connection agilexconfigreset.conf_reset_0 splitter.conf_reset_0 reset
+Info (11172): Set_parameter_value COMPOSED_SETTINGS {{fabric agilex_config_reset_release dir agent} }
+Info (11172): Deploying alt_sld_fab_0 to C:\dev\riscv-power-aware\quartus\dni\sandboxes\Blue-Lightning_15844_0\sld\ipgen\alt_sld_fab_0.ip
+Info (11172): ***************************************************************
+Info (11172): Quartus is a registered trademark of Intel Corporation in the
+Info (11172): US and other countries.  Portions of the Quartus Prime software
+Info (11172): Code, and other portions of the code included in this download
+Info (11172): Or on this DVD, are licensed to Intel Corporation and are the
+Info (11172): Copyrighted property of third parties. For license details,
+Info (11172): Refer to the End User License Agreement at
+Info (11172): Http://fpgasoftware.intel.com/eula.
+Info (11172): ***************************************************************
+Info (11172): Add_instance splitter altera_sld_splitter
+Info (11172): Set_instance_parameter_value splitter ADD_INTERFACE_ASGN 1
+Info (11172): Add_instance agilexconfigreset intel_agilex_reset_release_from_sdm
+Info (11172): Set_instance_parameter_value agilexconfigreset SETTINGS {{} }
+Info (11172): Set_instance_parameter_value agilexconfigreset COUNT 1
+Info (11172): Set_instance_parameter_value splitter FRAGMENTS {{{name conf_reset type reset dir end ports { {conf_reset reset in 1 0} } properties { {synchronousEdges {None} } } } } }
+Info (11172): Add_connection agilexconfigreset.conf_reset_0 splitter.conf_reset_0 reset
+Info (11172): Set_parameter_value COMPOSED_SETTINGS {{fabric agilex_config_reset_release dir agent} }
+Info (11172): Add_instance splitter altera_sld_splitter
+Info (11172): Set_instance_parameter_value splitter ADD_INTERFACE_ASGN 1
+Info (11172): Add_instance agilexconfigreset intel_agilex_reset_release_from_sdm
+Info (11172): Set_instance_parameter_value agilexconfigreset SETTINGS {{} }
+Info (11172): Set_instance_parameter_value agilexconfigreset COUNT 1
+Info (11172): Set_instance_parameter_value splitter FRAGMENTS {{{name conf_reset type reset dir end ports { {conf_reset reset in 1 0} } properties { {synchronousEdges {None} } } } } }
+Info (11172): Add_connection agilexconfigreset.conf_reset_0 splitter.conf_reset_0 reset
+Info (11172): Set_parameter_value COMPOSED_SETTINGS {{fabric agilex_config_reset_release dir agent} }
+Info (11172): Saving generation log to C:/dev/riscv-power-aware/quartus/dni/sandboxes/Blue-Lightning_15844_0/sld/ipgen/alt_sld_fab_0/alt_sld_fab_0_generation.rpt
+Info (11172): Generated by version: 25.1 build 129
+Info (11172): Starting: Create HDL design files for synthesis
+Info (11172): Qsys-generate C:\dev\riscv-power-aware\quartus\dni\sandboxes\Blue-Lightning_15844_0\sld\ipgen\alt_sld_fab_0.ip --synthesis=VERILOG --output-directory=C:\dev\riscv-power-aware\quartus\dni\sandboxes\Blue-Lightning_15844_0\sld\ipgen\alt_sld_fab_0 --family="Agilex 3" --part=A3CZ135BB18AE7S
+Info (11172): Add_instance splitter altera_sld_splitter
+Info (11172): Set_instance_parameter_value splitter ADD_INTERFACE_ASGN 1
+Info (11172): Add_instance agilexconfigreset intel_agilex_reset_release_from_sdm
+Info (11172): Set_instance_parameter_value agilexconfigreset SETTINGS {{} }
+Info (11172): Set_instance_parameter_value agilexconfigreset COUNT 1
+Info (11172): Set_instance_parameter_value splitter FRAGMENTS {{{name conf_reset type reset dir end ports { {conf_reset reset in 1 0} } properties { {synchronousEdges {None} } } } } }
+Info (11172): Add_connection agilexconfigreset.conf_reset_0 splitter.conf_reset_0 reset
+Info (11172): Set_parameter_value COMPOSED_SETTINGS {{fabric agilex_config_reset_release dir agent} }
+Info (11172): Add_instance splitter altera_sld_splitter
+Info (11172): Set_instance_parameter_value splitter ADD_INTERFACE_ASGN 1
+Info (11172): Add_instance agilexconfigreset intel_agilex_reset_release_from_sdm
+Info (11172): Set_instance_parameter_value agilexconfigreset SETTINGS {{} }
+Info (11172): Set_instance_parameter_value agilexconfigreset COUNT 1
+Info (11172): Set_instance_parameter_value splitter FRAGMENTS {{{name conf_reset type reset dir end ports { {conf_reset reset in 1 0} } properties { {synchronousEdges {None} } } } } }
+Info (11172): Add_connection agilexconfigreset.conf_reset_0 splitter.conf_reset_0 reset
+Info (11172): Set_parameter_value COMPOSED_SETTINGS {{fabric agilex_config_reset_release dir agent} }
+Info (11172): Alt_sld_fab_0: "Transforming system: alt_sld_fab_0"
+Info (11172): Alt_sld_fab_0: "Naming system components in system: alt_sld_fab_0"
+Info (11172): Alt_sld_fab_0: "Processing generation queue"
+Info (11172): Alt_sld_fab_0: "Generating: alt_sld_fab_0"
+Info (11172): Alt_sld_fab_0: "Generating: alt_sld_fab_0_alt_sld_fab_0_10_fkimwiy"
+Info (11172): Alt_sld_fab_0: "Generating: alt_sld_fab_0_alt_sld_fab_1920_pkeyuyq"
+Info (11172): Alt_sld_fab_0: "Generating: alt_sld_fab_0_altera_sld_splitter_1920_tbvre7y"
+Info (11172): Alt_sld_fab_0: "Generating: alt_sld_fab_0_intel_agilex_reset_release_from_sdm_203_cpztvzi"
+Info (11172): Alt_sld_fab_0: Done "alt_sld_fab_0" with 5 modules, 6 files
+Info (11172): Finished: Create HDL design files for synthesis
+Info (11172): Generation of C:/dev/riscv-power-aware/quartus/dni/sandboxes/Blue-Lightning_15844_0/sld/ipgen/alt_sld_fab_0.ip (alt_sld_fab_0) took 843 ms
+Info (11171): Finished IP generation for the debug fabric: alt_sld_fab_0.
+Info: DA report generation in native DNI mode
+Info (21615): Running Design Assistant Rules for snapshot 'partitioned'
+Info: No waiver waived any violations
+Info (22360): Design Assistant Results: 28 of 29 enabled rules passed, and 1 rules was disabled, in snapshot 'partitioned'
+Info (21660): Design Assistant Results: 0 of 19 Critical severity rules issued violations in snapshot 'partitioned'
+Info (21661): Design Assistant Results: 0 of 1 High severity rules issued violations in snapshot 'partitioned'
+Info (21621): Design Assistant Results: 0 of 1 Medium severity rules issued violations in snapshot 'partitioned'
+Info (21622): Design Assistant Results: 1 of 8 Low severity rules issued violations in snapshot 'partitioned'. Please refer to DRC report 'C:/dev/riscv-power-aware/quartus/output_files/pm_m20k_sh_s1.drc.partitioned.rpt' for more information
+Warning (23762): Hierarchies were optimized away during sweep. For details, refer to " Hierarchies Optimized Away During Sweep " report.
+Info: Synthesizing partition "root_partition"
+Info (276024): Pass-through logic not created for RAM node "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0" File: C:/dev/riscv-power-aware/rtl/core/regfile.vhd Line: 50
+Info (276024): Pass-through logic not created for RAM node "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0" File: C:/dev/riscv-power-aware/rtl/core/regfile.vhd Line: 51
+Info (19000): Inferred 3 megafunctions from design logic
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "DMEM_RAM|MEM_rtl_0"  File: C:/dev/riscv-power-aware/rtl/core/dmem.vhd Line: 45
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 12
+        Info (286033): Parameter NUMWORDS_A set to 4096
+        Info (286033): Parameter WIDTH_B set to 32
+        Info (286033): Parameter WIDTHAD_B set to 12
+        Info (286033): Parameter NUMWORDS_B set to 4096
+        Info (286033): Parameter WIDTH_BYTEENA_A set to 4
+        Info (286033): Parameter BYTE_SIZE set to 8
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK0
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter RAM_BLOCK_TYPE set to M20K
+        Info (286033): Parameter INIT_FILE set to qdb/_compiler/pm_m20k_sh_s1/root_partition/25.1.0/partitioned/1/mifs/ram0_MULTICORECPU_a89b14f5.hdl.mif
+        Info (286033): Parameter READ_DURING_WRITE_MODE_MIXED_PORTS set to OLD_DATA
+        Info (286033): Parameter RDCONTROL_REG_B set to CLOCK0
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0"  File: C:/dev/riscv-power-aware/rtl/core/regfile.vhd Line: 50
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 5
+        Info (286033): Parameter NUMWORDS_A set to 32
+        Info (286033): Parameter WIDTH_B set to 32
+        Info (286033): Parameter WIDTHAD_B set to 5
+        Info (286033): Parameter NUMWORDS_B set to 32
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK0
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter RAM_BLOCK_TYPE set to M20K
+        Info (286033): Parameter INIT_FILE set to qdb/_compiler/pm_m20k_sh_s1/root_partition/25.1.0/partitioned/1/mifs/ram1_MULTICORECPU_a89b14f5.hdl.mif
+        Info (286033): Parameter READ_DURING_WRITE_MODE_MIXED_PORTS set to OLD_DATA
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0"  File: C:/dev/riscv-power-aware/rtl/core/regfile.vhd Line: 51
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 5
+        Info (286033): Parameter NUMWORDS_A set to 32
+        Info (286033): Parameter WIDTH_B set to 32
+        Info (286033): Parameter WIDTHAD_B set to 5
+        Info (286033): Parameter NUMWORDS_B set to 32
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK0
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter RAM_BLOCK_TYPE set to M20K
+        Info (286033): Parameter INIT_FILE set to qdb/_compiler/pm_m20k_sh_s1/root_partition/25.1.0/partitioned/1/mifs/ram1_MULTICORECPU_a89b14f5.hdl.mif
+        Info (286033): Parameter READ_DURING_WRITE_MODE_MIXED_PORTS set to OLD_DATA
+Info (17049): 3 registers lost all their fanouts during netlist optimizations.
+Info (21057): Implemented 2220 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 15 input pins
+    Info (21059): Implemented 52 output pins
+    Info (21061): Implemented 1960 logic cells
+    Info (21064): Implemented 192 RAM segments
+    Info (21071): Implemented 1 partitions
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a56" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1839
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a24" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 815
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a40" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1327
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a8" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 303
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a48" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1583
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a16" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 559
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a32" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1071
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a0" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 47
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a53" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1743
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a21" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 719
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a37" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1231
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a5" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 207
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a61" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1999
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a29" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 975
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a45" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1487
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a13" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 463
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a54" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1775
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a22" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 751
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a38" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1263
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a6" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 239
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a62" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 2031
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a30" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1007
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a46" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1519
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a14" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 495
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a63" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 2063
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a31" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1039
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a47" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1551
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a15" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 527
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a55" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1807
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a23" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 783
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a39" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1295
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a7" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 271
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a41" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1359
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a9" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 335
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a57" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1871
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a25" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 847
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a49" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1615
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a17" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 591
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a33" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1103
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a1" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 79
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a50" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1647
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a18" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 623
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a34" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1135
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a2" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 111
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a51" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1679
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a19" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 655
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a35" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1167
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a3" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 143
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a52" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1711
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a20" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 687
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a36" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1199
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a4" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 175
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a42" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1391
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a10" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 367
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a43" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1423
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a11" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 399
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a44" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1455
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a12" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 431
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a58" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1903
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a26" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 879
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a59" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1935
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a27" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 911
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a60" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 1967
+Info (24545): In the "DMEM_RAM|MEM_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a28" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_dlt71.tdf Line: 943
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a54" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1663
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a22" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 703
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a36" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1123
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a4" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 163
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a37" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1153
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a5" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 193
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a34" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1063
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a2" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 103
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a35" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1093
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a3" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 133
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a38" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1183
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a6" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 223
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a32" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1003
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a0" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 43
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a33" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1033
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a1" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 73
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a52" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1603
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a20" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 643
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a53" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1633
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a21" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 673
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a55" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1693
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a23" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 733
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a56" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1723
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a24" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 763
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a0" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a49" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1513
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a17" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 553
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a47" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1453
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a15" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 493
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a48" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1483
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a16" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 523
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a50" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1543
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a18" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 583
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a51" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1573
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a19" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 613
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a45" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1393
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a13" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 433
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a44" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1363
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a12" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 403
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a46" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1423
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a14" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 463
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a5" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a62" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1903
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a30" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 943
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a6" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a7" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a8" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a39" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1213
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a7" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 253
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a40" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1243
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a8" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 283
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a1" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a9" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a10" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a11" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a12" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a13" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a14" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a15" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a16" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a17" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a18" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a19" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a20" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a41" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1273
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a9" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 313
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a2" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a42" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1303
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a10" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 343
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a3" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a43" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1333
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a11" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 373
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a4" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a5" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a57" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1753
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a25" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 793
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a25" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a26" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a27" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a28" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a21" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a22" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a23" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a24" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a29" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a31" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a30" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a4" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a3" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a2" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a0" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM1_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a1" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a6" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a58" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1783
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a26" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 823
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a11" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a63" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1933
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a31" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 973
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a9" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a61" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1873
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a29" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 913
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a10" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a12" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a13" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a59" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1813
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a27" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 853
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a7" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a60" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 1843
+Warning (24507): In the "SINGLE_CORE|FETCH_BLOCK|IROM|rom_1port_0|altera_syncram_component|auto_generated|altera_syncram_impl1|ram_block2a28" RAM Primitive, the optimization_option parameter with the low_power value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_rvre1.tdf Line: 883
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a8" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a15" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a14" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a22" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a23" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a26" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a24" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a25" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a28" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a29" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a16" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a18" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a19" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a17" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a30" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a20" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a27" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a31" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info (24545): In the "SINGLE_CORE|DECODE_BLOCK|REG_FILE|RAM2_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a21" RAM Primitive, the optimization_option parameter with the auto value is no longer supported for the target device with the 6 speed grade. Hence, the parameter value has changed to high_speed. File: C:/dev/riscv-power-aware/quartus/tmp-clearbox/pm_m20k_sh_s1/15844/altera_syncram_impl_929l1.tdf Line: 34
+Info: Successfully synthesized partition
+Info: Synthesizing partition "auto_fab_0"
+Info (21057): Implemented 2 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 0 input pins
+    Info (21059): Implemented 1 output pins
+Info: Successfully synthesized partition
+Info: Saving post-synthesis snapshots for 2 partition(s)
+Info (21615): Running Design Assistant Rules for snapshot 'synthesized'
+Info: No waiver waived any violations
+Info (22360): Design Assistant Results: 13 of 13 enabled rules passed, and 7 rules was disabled, in snapshot 'synthesized'
+Info (21661): Design Assistant Results: 0 of 1 High severity rules issued violations in snapshot 'synthesized'
+Info (21621): Design Assistant Results: 0 of 6 Medium severity rules issued violations in snapshot 'synthesized'
+Info (21622): Design Assistant Results: 0 of 6 Low severity rules issued violations in snapshot 'synthesized'
+Info: Quartus Prime Synthesis was successful. 0 errors, 64 warnings
+    Info: Peak virtual memory: 1187 megabytes
+    Info: Processing ended: Fri Dec 11 21:08:07 2026
+    Info: Elapsed time: 00:00:46
+    Info: System process ID: 15844
+Info: Run task: Fitter
+Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
+Info: *******************************************************************
+Info: Running Quartus Prime Fitter
+    Info: Version 25.1.0 Build 129 03/26/2025 Patches 0.36 SC Pro Edition
+    Info: Processing started: Fri Dec 11 21:08:09 2026
+    Info: System process ID: 6756
+Info: Command: quartus_fit --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_sh_s1
+Info: qfit2_default_script.tcl version: #1
+Info: Project  = multicorecpu
+Info: Revision = pm_m20k_sh_s1
+Info (16677): Loading synthesized database.
+Info (16734): Loading "synthesized" snapshot for partition "root_partition".
+Info (16734): Loading "synthesized" snapshot for partition "auto_fab_0".
+Info (16678): Successfully loaded synthesized database: elapsed time is 00:00:03.
+Info (16303): Aggressive Power optimization mode selected -- dynamic power will be prioritized at the potential cost of reduced timing performance and increased compilation time
+Info (119006): Selected device A3CZ135BB18AE7S for design "pm_m20k_sh_s1"
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 100 degrees C
+Info (171004): Fitter is performing a Standard Fit compilation using maximum Fitter effort to optimize design performance
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 100 degrees C
+Info (12262): Starting Fitter periphery placement operations
+Info (12290): Loading the periphery placement data.
+Info (12291): Periphery placement data loaded: elapsed time is 00:00:21
+Info (12627): Pin ~ALTERA_OSC_CLK_1~ is reserved at location BB44
+Info (12627): Pin ~ALTERA_AS_DATA1~ is reserved at location T48
+Info (12627): Pin ~ALTERA_AS_nCSO0,ALTERA_MSEL0~ is reserved at location AH44
+Info (12627): Pin ~ALTERA_AS_DATA2~ is reserved at location BC52
+Info (12627): Pin ~ALTERA_AS_DATA0~ is reserved at location P49
+Info (12627): Pin ~ALTERA_AS_CLK~ is reserved at location AU48
+Info (12627): Pin ~ALTERA_AS_nCSO2,ALTERA_MSEL1~ is reserved at location AY49
+Info (12627): Pin ~CONF_DONE~ is reserved at location BE49
+Info (12627): Pin ~ALTERA_AS_nCSO1,ALTERA_MSEL2~ is reserved at location BE48
+Info (12627): Pin ~ALTERA_AS_DATA3~ is reserved at location BC51
+Info (12627): Pin ~ALTERA_AS_nCSO3~ is reserved at location BA52
+Info (12627): Pin ~ALTERA_AS_nRST~ is reserved at location BA51
+Critical Warning (15714): Some pins have incomplete I/O assignments. Refer to the I/O Assignment Warnings report for details
+Info (16210): Plan updated with currently enabled project assignments.
+Info (12295): Periphery placement of all unplaced cells complete: elapsed time is 00:00:00
+Info (19539): Reading the HDL-embedded SDC files elapsed 00:00:00.
+Info (332104): Reading SDC File: 'multicorecpu.sdc'
+Info (19449): Reading SDC files elapsed 00:00:00.
+Info (332143): No user constrained clock uncertainty found in the design. Calling "derive_clock_uncertainty"
+Warning (332158): Clock uncertainty characteristics of the Agilex 3 device family are preliminary
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332129): Detected timing requirements -- optimizing circuit to achieve only the specified requirements
+Info (332111): Found 1 clocks
+    Info (332111):   Period   Clock Name
+    Info (332111): ======== ============
+    Info (332111):   20.000          clk
+Info (176233): Starting register packing
+Info (176235): Finished register packing
+    Extra Info (176218): Packed 64 registers into blocks of type Block RAM
+Info (20273): Intermediate fitter snapshots will not be committed because ENABLE_INTERMEDIATE_SNAPSHOTS QSF assignment is disabled during compilation.
+Info (21624): Not running Design Assistant in plan stage because there is no enabled rule to check
+Info (12517): Periphery placement operations ending: elapsed time is 00:00:59
+Info (11165): Fitter preparation operations ending: elapsed time is 00:00:45
+Info (18252): The Fitter is using Physical Synthesis.
+Info (22300): Design uses Placement Effort Multiplier = 1.0.
+Info (18258): Fitter Physical Synthesis operations beginning
+Info (18259): Fitter Physical Synthesis operations ending: elapsed time is 00:00:00
+Info (11888): Total time spent on timing analysis during Physical Synthesis is 0.00 seconds.
+Info (11178): Promoted 1 clock 
+    Info (18386): CLK (920 fanout) drives clock sector (1, 0)
+Info (22300): Design uses Placement Effort Multiplier = 1.0.
+Info (170189): Fitter placement preparation operations beginning
+Info (19727): Fitter will now perform the packing at high effort level
+Info (19727): Fitter will now perform the packing at the highest effort level
+Info (11888): Total time spent on timing analysis during Physical Synthesis is 0.00 seconds.
+Info (22300): Design uses Placement Effort Multiplier = 1.0.
+Info (170191): Fitter placement operations beginning
+Info (170137): Fitter placement was successful
+Info (170192): Fitter placement operations ending: elapsed time is 00:00:04
+Info (11888): Total time spent on timing analysis during Placement is 0.00 seconds.
+Info (21624): Not running Design Assistant in place stage because there is no enabled rule to check
+Info (22300): Design uses Placement Effort Multiplier = 1.0.
+Info (170193): Fitter routing operations beginning
+Info (20215): Router estimated peak short interconnect demand : 32% of down directional wire in region X108_Y40 to X119_Y47
+    Info (20265): Estimated peak short right directional wire demand : 17% in region X108_Y40 to X119_Y47
+    Info (20265): Estimated peak short left directional wire demand : 0% in region X0_Y0 to X11_Y7
+    Info (20265): Estimated peak short up directional wire demand : 24% in region X108_Y32 to X119_Y39
+    Info (20265): Estimated peak short down directional wire demand : 32% in region X108_Y40 to X119_Y47
+Info (20215): Router estimated peak long high speed interconnect demand : 100% of down directional wire in region X120_Y40 to X122_Y47
+    Info (20265): Estimated peak long high speed right directional wire demand : 79% in region X108_Y32 to X119_Y39
+    Info (20265): Estimated peak long high speed left directional wire demand : 43% in region X120_Y40 to X122_Y47
+    Info (20265): Estimated peak long high speed up directional wire demand : 50% in region X120_Y32 to X122_Y39
+    Info (20265): Estimated peak long high speed down directional wire demand : 100% in region X120_Y40 to X122_Y47
+    Info (20315): Note that the router may use short wires to implement long connections at higher delay
+Info (170239): Router is attempting to preserve 0.05 percent of routes from an earlier compilation, a user specified Routing Constraints File, or internal routing requirements.
+Info (11888): Total time spent on timing analysis during Routing is 0.21 seconds.
+Warning (18291): Timing characteristics of device A3CZ135BB18AE7S are preliminary
+Info (16607): Fitter routing operations ending: elapsed time is 00:00:24
+Info (17966): Starting Hyper-Retimer operations.
+Info (18914): The Hyper-Retimer was unable to optimize the design due to retiming restrictions. Run Fast Forward Timing Closure Recommendations to see step-by-step suggestions for design changes and show the estimated performance improvement from making these changes.
+Info (17968): Completed Hyper-Retimer operations.
+Info (18821): Fitter Hyper-Retimer operations ending: elapsed time is 00:00:00
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 100 degrees C
+Info (18258): Fitter Physical Synthesis operations beginning
+Info (18259): Fitter Physical Synthesis operations ending: elapsed time is 00:00:00
+Info (24604): Global preservation of unused transceiver channels is enabled. All unused transceiver channels will be preserved.
+Info (16557): Fitter post-fit operations ending: elapsed time is 00:00:12
+Info (20274): Successfully committed final database.
+Info (21624): Not running Design Assistant in finalize stage because there is no enabled rule to check
+Info: Quartus Prime Fitter was successful. 0 errors, 3 warnings
+    Info: Peak virtual memory: 7292 megabytes
+    Info: Processing ended: Fri Dec 11 21:10:26 2026
+    Info: Elapsed time: 00:02:17
+    Info: System process ID: 6756
+Info (19538): Reading SDC files took 00:00:01 cumulatively in this process.
+Info: Run task: Timing Analysis (Signoff)
+Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
+Info: *******************************************************************
+Info: Running Quartus Prime Timing Analyzer
+    Info: Version 25.1.0 Build 129 03/26/2025 Patches 0.36 SC Pro Edition
+    Info: Processing started: Fri Dec 11 21:10:27 2026
+    Info: System process ID: 19440
+Info: Command: quartus_sta multicorecpu -c pm_m20k_sh_s1 --mode=finalize
+Info: qsta_default_script.tcl version: #1
+Info (16677): Loading final database.
+Info (16734): Loading "final" snapshot for partition "root_partition".
+Info (16734): Loading "final" snapshot for partition "auto_fab_0".
+Info (16678): Successfully loaded final database: elapsed time is 00:00:03.
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 100 degrees C
+Info (19539): Reading the HDL-embedded SDC files elapsed 00:00:00.
+Info (332104): Reading SDC File: 'multicorecpu.sdc'
+Info (19449): Reading SDC files elapsed 00:00:00.
+Info (332143): No user constrained clock uncertainty found in the design. Calling "derive_clock_uncertainty"
+Warning (332158): Clock uncertainty characteristics of the Agilex 3 device family are preliminary
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info (332146): Worst-case setup slack is 6.534
+    Info (332119):     Slack       End Point TNS Failing End Points      Clock Worst-Case Operating Conditions 
+    Info (332119): ========= =================== ========= ========== ===================== 
+    Info (332119):     6.534               0.000         0        clk    Slow fix6 0C Model 
+Info (332146): Worst-case hold slack is 0.105
+    Info (332119):     Slack       End Point TNS Failing End Points      Clock Worst-Case Operating Conditions 
+    Info (332119): ========= =================== ========= ========== ===================== 
+    Info (332119):     0.105               0.000         0        clk    Fast fix6 0C Model 
+Info (332146): Worst-case recovery slack is 17.444
+    Info (332119):     Slack       End Point TNS Failing End Points      Clock Worst-Case Operating Conditions 
+    Info (332119): ========= =================== ========= ========== ===================== 
+    Info (332119):    17.444               0.000         0        clk    Slow fix6 0C Model 
+Info (332146): Worst-case removal slack is 0.377
+    Info (332119):     Slack       End Point TNS Failing End Points      Clock Worst-Case Operating Conditions 
+    Info (332119): ========= =================== ========= ========== ===================== 
+    Info (332119):     0.377               0.000         0        clk    Fast fix6 0C Model 
+Info (332140): No Setup paths to report
+Info (332140): No Recovery paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.380
+    Info (332119):     Slack       End Point TNS Failing End Points      Clock Worst-Case Operating Conditions 
+    Info (332119): ========= =================== ========= ========== ===================== 
+    Info (332119):     9.380               0.000         0        clk    Slow fix6 0C Model 
+Info (332114): Report Metastability (Slow fix6 100C Model): Found 15 synchronizer chains.
+    Info (332114): The Design MTBF is not calculated because there are no specified synchronizers in the design.
+
+    Info (332114): MTBF(design) = 1 / SUM(1 / MTBF(synchronizer chain))
+
+    Info (332114): Number of Synchronizer Chains Found: 15
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Number of Chains For Which MTBFs Could Not be Calculated Due to Timing Violations: 0, or 0.0%.
+    Info (332114): Number of Chains Excluded from MTBF Analysis: 15, or 100.0%
+Info (332114): Report Metastability (Slow fix6 0C Model): Found 15 synchronizer chains.
+    Info (332114): The Design MTBF is not calculated because there are no specified synchronizers in the design.
+
+    Info (332114): MTBF(design) = 1 / SUM(1 / MTBF(synchronizer chain))
+
+    Info (332114): Number of Synchronizer Chains Found: 15
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Number of Chains For Which MTBFs Could Not be Calculated Due to Timing Violations: 0, or 0.0%.
+    Info (332114): Number of Chains Excluded from MTBF Analysis: 15, or 100.0%
+Info (332114): Report Metastability (Fast fix6 0C Model): Found 15 synchronizer chains.
+    Info (332114): The Design MTBF is not calculated because there are no specified synchronizers in the design.
+
+    Info (332114): MTBF(design) = 1 / SUM(1 / MTBF(synchronizer chain))
+
+    Info (332114): Number of Synchronizer Chains Found: 15
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Number of Chains For Which MTBFs Could Not be Calculated Due to Timing Violations: 0, or 0.0%.
+    Info (332114): Number of Chains Excluded from MTBF Analysis: 15, or 100.0%
+Info (332114): Report Metastability (Fast fix6 100C Model): Found 15 synchronizer chains.
+    Info (332114): The Design MTBF is not calculated because there are no specified synchronizers in the design.
+
+    Info (332114): MTBF(design) = 1 / SUM(1 / MTBF(synchronizer chain))
+
+    Info (332114): Number of Synchronizer Chains Found: 15
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Number of Chains For Which MTBFs Could Not be Calculated Due to Timing Violations: 0, or 0.0%.
+    Info (332114): Number of Chains Excluded from MTBF Analysis: 15, or 100.0%
+Info (332101): Design is fully constrained for setup requirements
+Info (332101): Design is fully constrained for hold requirements
+Info (21615): Running Design Assistant Rules for snapshot 'final'
+Info: No waiver waived any violations
+Info (22360): Design Assistant Results: 85 of 85 enabled rules passed, and 10 rules was disabled, in snapshot 'final'
+Info (21661): Design Assistant Results: 0 of 34 High severity rules issued violations in snapshot 'final'
+Info (21621): Design Assistant Results: 0 of 36 Medium severity rules issued violations in snapshot 'final'
+Info (21622): Design Assistant Results: 0 of 15 Low severity rules issued violations in snapshot 'final'
+Info (24095): Timing requirements were met
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 897 megabytes
+    Info: Processing ended: Fri Dec 11 21:10:35 2026
+    Info: Elapsed time: 00:00:08
+    Info: System process ID: 19440
+Info: Run task: Assembler (Generate programming files)
+Info: *******************************************************************
+Info: Running Quartus Prime Assembler
+    Info: Version 25.1.0 Build 129 03/26/2025 Patches 0.36 SC Pro Edition
+    Info: Processing started: Fri Dec 11 21:10:37 2026
+    Info: System process ID: 3364
+Info: Command: quartus_asm --read_settings_files=on --write_settings_files=off multicorecpu -c pm_m20k_sh_s1
+Info (16677): Loading final database.
+Info (16734): Loading "final" snapshot for partition "root_partition".
+Info (16734): Loading "final" snapshot for partition "auto_fab_0".
+Info (16678): Successfully loaded final database: elapsed time is 00:00:03.
+Info (20553): Using CVP Hash 8988779f512c10516bce8c74ffa2ee895729d3c1d4cdb68bb019dc13b10772d3
+Info: Quartus Prime Assembler was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 2742 megabytes
+    Info: Processing ended: Fri Dec 11 21:10:54 2026
+    Info: Elapsed time: 00:00:17
+    Info: System process ID: 3364
+Info (21793): Quartus Prime Full Compilation was successful. 0 errors, 69 warnings
+Info (23030): Evaluation of Tcl script c:/altera_pro/25.1/quartus/common/tcl/internal/qsh_flowengine.tcl was successful
+Info: Quartus Prime Shell was successful. 0 errors, 69 warnings
+    Info: Peak virtual memory: 454 megabytes
+    Info: Processing ended: Fri Dec 11 21:10:58 2026
+    Info: Elapsed time: 00:03:41
+    Info: System process ID: 22124

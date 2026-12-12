@@ -1,0 +1,271 @@
+Reading pref.tcl
+
+# 2024.3
+
+# do _pm_rtl_compile.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# Errors: 0, Warnings: 1
+# Questa Intel Starter FPGA Edition-64 vmap 2024.3 Lib Mapping Utility 2024.09 Sep 10 2024
+# vmap altera_lnsim C:/altera_pro/25.1/questa_fse/intel/vhdl/altera_lnsim 
+# Modifying modelsim.ini
+# ** Warning: (vlib-34) Library already exists at "rom_1port_2022".
+# Errors: 0, Warnings: 1
+# file12870510
+# 
+# namespace eval single_port_rom {
+#   proc get_design_libraries {} {
+#     set libraries [dict create]
+#     dict set libraries rom_1port_2022  1
+#     dict set libraries single_port_rom 1
+#     return $libraries
+#   }
+#   
+#   proc get_memory_files {QSYS_SIMDIR QUARTUS_INSTALL_DIR} {
+#     set memory_files [list]
+#     return $memory_files
+#   }
+#   
+#   proc get_common_design_files {USER_DEFINED_COMPILE_OPTIONS USER_DEFINED_VERILOG_COMPILE_OPTIONS USER_DEFINED_VHDL_COMPILE_OPTIONS QSYS_SIMDIR} {
+#     set design_files [dict create]
+#     return $design_files
+#   }
+#   
+#   proc get_design_files {USER_DEFINED_COMPILE_OPTIONS USER_DEFINED_VERILOG_COMPILE_OPTIONS USER_DEFINED_VHDL_COMPILE_OPTIONS QSYS_SIMDIR QUARTUS_INSTALL_DIR} {
+#     set design_files [list]
+#     lappend design_files "vcom $USER_DEFINED_VHDL_COMPILE_OPTIONS $USER_DEFINED_COMPILE_OPTIONS  \"[normalize_path "$QSYS_SIMDIR/../rom_1port_2022/sim/single_port_rom_rom_1port_2022_3ha7tri.vhd"]\"  -work rom_1port_2022"
+#     lappend design_files "vcom $USER_DEFINED_VHDL_COMPILE_OPTIONS $USER_DEFINED_COMPILE_OPTIONS  \"[normalize_path "$QSYS_SIMDIR/single_port_rom.vhd"]\"  -work single_port_rom"                                            
+#     return $design_files
+#   }
+#   
+#   proc get_non_duplicate_elab_option {ELAB_OPTIONS NEW_ELAB_OPTION} {
+#     set IS_DUPLICATE [string first $NEW_ELAB_OPTION $ELAB_OPTIONS]
+#     if {$IS_DUPLICATE == -1} {
+#       return $NEW_ELAB_OPTION
+#     } else {
+#       return ""
+#     }
+#   }
+#   
+#   
+#   proc get_elab_options {SIMULATOR_TOOL_BITNESS} {
+#     set ELAB_OPTIONS ""
+#     if ![ string match "bit_64" $SIMULATOR_TOOL_BITNESS ] {
+#     } else {
+#     }
+#     append ELAB_OPTIONS { -t fs}
+#     return $ELAB_OPTIONS
+#   }
+#   
+#   
+#   proc get_sim_options {SIMULATOR_TOOL_BITNESS} {
+#     set SIM_OPTIONS ""
+#     if ![ string match "bit_64" $SIMULATOR_TOOL_BITNESS ] {
+#     } else {
+#     }
+#     return $SIM_OPTIONS
+#   }
+#   
+#   
+#   proc get_env_variables {SIMULATOR_TOOL_BITNESS} {
+#     set ENV_VARIABLES [dict create]
+#     set LD_LIBRARY_PATH [dict create]
+#     dict set ENV_VARIABLES "LD_LIBRARY_PATH" $LD_LIBRARY_PATH
+#     if ![ string match "bit_64" $SIMULATOR_TOOL_BITNESS ] {
+#     } else {
+#     }
+#     return $ENV_VARIABLES
+#   }
+#   
+#   
+#   proc normalize_path {FILEPATH} {
+#       if {[catch { package require fileutil } err]} { 
+#           return $FILEPATH 
+#       } 
+#       set path [fileutil::lexnormalize [file join [pwd] $FILEPATH]]  
+#       if {[file pathtype $FILEPATH] eq "relative"} { 
+#           set path [fileutil::relative [pwd] $path] 
+#       } 
+#       return $path 
+#   } 
+#   proc get_dpi_libraries {QSYS_SIMDIR} {
+#     set libraries [dict create]
+#     
+#     return $libraries
+#   }
+#   
+# }
+# 
+# 1
+# Questa Intel Starter FPGA Edition-64 vcom 2024.3 Compiler 2024.09 Sep 10 2024
+# Start time: 21:32:40 on Dec 11,2026
+# vcom -2008 -work rom_1port_2022 ../quartus/single_port_rom/rom_1port_2022/sim/single_port_rom_rom_1port_2022_3ha7tri.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package altera_lnsim_components
+# -- Compiling entity single_port_rom_rom_1port_2022_3ha7tri
+# -- Compiling architecture SYN of single_port_rom_rom_1port_2022_3ha7tri
+# End time: 21:32:40 on Dec 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# ** Warning: (vlib-34) Library already exists at "single_port_rom".
+# Errors: 0, Warnings: 1
+# Questa Intel Starter FPGA Edition-64 vcom 2024.3 Compiler 2024.09 Sep 10 2024
+# Start time: 21:32:40 on Dec 11,2026
+# vcom -2008 -work single_port_rom ../quartus/single_port_rom/sim/single_port_rom.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity single_port_rom
+# -- Compiling architecture rtl of single_port_rom
+# -- Loading package altera_lnsim_components
+# -- Loading entity single_port_rom_rom_1port_2022_3ha7tri
+# End time: 21:32:40 on Dec 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# ** Warning: (vlib-34) Library already exists at "intel_user_rst_clkgate_101".
+# Errors: 0, Warnings: 1
+# Questa Intel Starter FPGA Edition-64 vlog 2024.3 Compiler 2024.09 Sep 10 2024
+# Start time: 21:32:40 on Dec 11,2026
+# vlog -sv -work intel_user_rst_clkgate_101 ../quartus/reset_release/intel_user_rst_clkgate_101/sim/intel_user_rst_clkgate.sv 
+# -- Compiling module intel_user_rst_clkgate
+# 
+# Top level modules:
+# 	intel_user_rst_clkgate
+# End time: 21:32:41 on Dec 11,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# ** Warning: (vlib-34) Library already exists at "reset_release".
+# Errors: 0, Warnings: 1
+# Questa Intel Starter FPGA Edition-64 vcom 2024.3 Compiler 2024.09 Sep 10 2024
+# Start time: 21:32:41 on Dec 11,2026
+# vcom -2008 -work reset_release ../quartus/reset_release/sim/reset_release.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity reset_release
+# -- Compiling architecture rtl of reset_release
+# -- Loading package vl_types
+# -- Loading entity intel_user_rst_clkgate
+# End time: 21:32:41 on Dec 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Questa Intel Starter FPGA Edition-64 vcom 2024.3 Compiler 2024.09 Sep 10 2024
+# Start time: 21:32:41 on Dec 11,2026
+# vcom -2008 ../rtl/core/alu.vhd C:/dev/riscv-power-aware/rtl/core/regfile.vhd ../rtl/core/imm_gen.vhd ../rtl/core/control_unit.vhd ../rtl/core/branch_comp.vhd ../rtl/core/dmem.vhd ../rtl/core/busmux4to1.vhd ../rtl/pipeline/reg32.vhd ../rtl/core/adder.vhd ../rtl/pipeline/regn.vhd ../rtl/pipeline/reg1.vhd ../rtl/core/pc_sel_logic.vhd ../rtl/core/busmux5to1.vhd ../rtl/core/forwarding_unit.vhd ../rtl/pipeline/hazard_control_unit.vhd ../rtl/core/bht.vhd ../rtl/core/branch_target_calc.vhd ../rtl/core/rs_decode.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ALU
+# -- Compiling architecture DATAFLOW of ALU
+# -- Compiling entity REGFILE
+# -- Compiling architecture BEHAVIORAL of REGFILE
+# -- Compiling entity IMM_GEN
+# -- Compiling architecture BEHAVIORAL of IMM_GEN
+# -- Compiling entity CONTROL_UNIT
+# -- Compiling architecture BEHAVIORAL of CONTROL_UNIT
+# -- Compiling entity BRANCH_COMP
+# -- Compiling architecture BEHAVIORAL of BRANCH_COMP
+# -- Compiling entity DMEM
+# -- Compiling architecture INFERRED of DMEM
+# -- Compiling entity busmux4to1
+# -- Compiling architecture multiplexer of busmux4to1
+# -- Compiling entity REG32
+# -- Compiling architecture BEHAVIORAL of REG32
+# -- Compiling entity ADDER
+# -- Compiling architecture DATAFLOW of ADDER
+# -- Compiling entity REGN
+# -- Compiling architecture BEHAVIORAL of REGN
+# -- Compiling entity REG1
+# -- Compiling architecture BEHAVIORAL of REG1
+# -- Compiling entity PC_SEL_LOGIC
+# -- Compiling architecture BEHAVIORAL of PC_SEL_LOGIC
+# -- Compiling entity BUSMUX5TO1
+# -- Compiling architecture multiplexer of BUSMUX5TO1
+# -- Compiling entity FORWARDING_UNIT
+# -- Compiling architecture BEHAVIORAL of FORWARDING_UNIT
+# -- Compiling entity HAZARD_CONTROL_UNIT
+# -- Compiling architecture BEHAVIORAL of HAZARD_CONTROL_UNIT
+# -- Compiling entity BHT
+# -- Compiling architecture BEHAVIORAL of BHT
+# -- Compiling entity BRANCH_TARGET_CALC
+# -- Compiling architecture BEHAVIORAL of BRANCH_TARGET_CALC
+# -- Compiling entity RS_DECODE
+# -- Compiling architecture BEHAVIORAL of RS_DECODE
+# End time: 21:32:41 on Dec 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Questa Intel Starter FPGA Edition-64 vcom 2024.3 Compiler 2024.09 Sep 10 2024
+# Start time: 21:32:41 on Dec 11,2026
+# vcom -2008 ../rtl/pipeline/fetch.vhd ../rtl/pipeline/decode.vhd ../rtl/pipeline/execute.vhd ../rtl/pipeline/memory.vhd ../rtl/pipeline/pipeline.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity FETCH
+# -- Compiling architecture STRUCTURAL of FETCH
+# -- Loading entity PC_SEL_LOGIC
+# -- Loading entity BUSMUX5TO1
+# -- Loading entity REG32
+# -- Loading entity ADDER
+# -- Loading entity BHT
+# -- Loading entity BRANCH_TARGET_CALC
+# -- Compiling entity DECODE
+# -- Compiling architecture STRUCTURAL of DECODE
+# -- Loading entity CONTROL_UNIT
+# -- Loading entity IMM_GEN
+# -- Loading entity RS_DECODE
+# -- Loading entity REGFILE
+# -- Loading entity HAZARD_CONTROL_UNIT
+# -- Loading entity FORWARDING_UNIT
+# -- Loading entity busmux4to1
+# -- Compiling entity EXECUTE
+# -- Compiling architecture STRUCTURAL of EXECUTE
+# -- Loading entity ALU
+# -- Loading entity BRANCH_COMP
+# -- Compiling entity MEMORY
+# -- Compiling architecture BEHAVIORAL of MEMORY
+# -- Compiling entity PIPELINE
+# -- Compiling architecture STRUCTURAL of PIPELINE
+# -- Loading entity FETCH
+# -- Loading entity REGN
+# -- Loading entity REG1
+# -- Loading entity DECODE
+# -- Loading entity EXECUTE
+# -- Loading entity MEMORY
+# End time: 21:32:41 on Dec 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Questa Intel Starter FPGA Edition-64 vcom 2024.3 Compiler 2024.09 Sep 10 2024
+# Start time: 21:32:41 on Dec 11,2026
+# vcom -2008 ../rtl/fpga/synchronizer.vhd ../rtl/fpga/data_bus.vhd ../rtl/mmio.vhd C:/dev/riscv-power-aware/power_matrix/src/m20k_br/multicorecpu.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity SYNCHRONIZER
+# -- Compiling architecture BEHAVIORAL of SYNCHRONIZER
+# -- Compiling entity DATA_BUS
+# -- Compiling architecture BEHAVIORAL of DATA_BUS
+# -- Compiling entity MMIO
+# -- Compiling architecture BEHAVIORAL of MMIO
+# ** Warning: C:/dev/riscv-power-aware/power_matrix/src/m20k_br/multicorecpu.vhd(23): (vcom-1615) Existing entity 'MULTICORECPU' at C:/dev/riscv-power-aware/power_matrix/src/m20k_sh/multicorecpu.vhd(23) will be overwritten.
+# -- Compiling entity MULTICORECPU
+# ** Warning: C:/dev/riscv-power-aware/power_matrix/src/m20k_br/multicorecpu.vhd(41): (vcom-1615) Existing architecture 'MULTICORECPU(STRUCTURAL)' at C:/dev/riscv-power-aware/power_matrix/src/m20k_sh/multicorecpu.vhd(41) will be overwritten.
+# -- Compiling architecture STRUCTURAL of MULTICORECPU
+# -- Loading entity SYNCHRONIZER
+# -- Loading entity PIPELINE
+# -- Loading entity DATA_BUS
+# -- Loading entity DMEM
+# -- Loading entity MMIO
+# End time: 21:32:41 on Dec 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 2
+# Questa Intel Starter FPGA Edition-64 vcom 2024.3 Compiler 2024.09 Sep 10 2024
+# Start time: 21:32:42 on Dec 11,2026
+# vcom -2008 C:/dev/riscv-power-aware/power_matrix/src/tb_power.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity TB_POWER
+# -- Compiling architecture SIM of TB_POWER
+# -- Loading entity MULTICORECPU
+# -- Loading package ENV
+# End time: 21:32:42 on Dec 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
